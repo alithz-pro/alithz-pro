@@ -1,4 +1,4 @@
-"""Generate a minimalist, single-screen Bento SVG with particle motion and AI/ML stack."""
+"""Generate a dynamic, single-screen Bento SVG with rich motion and metric icons."""
 
 from __future__ import annotations
 
@@ -45,26 +45,6 @@ query($login: String!) {
   }
 }
 """
-
-# Crisp 12x12 minimal vector icon paths (placed inside each tech pill)
-ICONS: dict[str, str] = {
-    "code": '<path d="M4 3L1 6l3 3M8 3l3 3-3 3" stroke="{c}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
-    "hash": '<path d="M4 2v8M8 2v8M2 4.5h8M2 7.5h8" stroke="{c}" stroke-width="1.3" stroke-linecap="round"/>',
-    "py": '<circle cx="4.5" cy="4.5" r="2" fill="none" stroke="{c}" stroke-width="1.3"/><circle cx="7.5" cy="7.5" r="2" fill="none" stroke="{c}" stroke-width="1.3"/>',
-    "cup": '<path d="M2.5 4h5.5v3.5a2.5 2.5 0 0 1-5 0V4zm5.5.5h1.2a1.2 1.2 0 0 1 0 2.4H8" stroke="{c}" stroke-width="1.2" fill="none"/>',
-    "braces": '<path d="M4.5 2.5C3.3 2.5 3.3 4 3.3 4.8c0 .6-.6 1.2-1.3 1.2.7 0 1.3.6 1.3 1.2 0 .8 0 2.3 1.2 2.3M7.5 2.5c1.2 0 1.2 1.5 1.2 2.3 0 .6.6 1.2 1.3 1.2-.7 0-1.3.6-1.3 1.2 0 .8 0 2.3-1.2 2.3" stroke="{c}" stroke-width="1.2" stroke-linecap="round" fill="none"/>',
-    "atom": '<circle cx="6" cy="6" r="1.4" fill="{c}"/><ellipse cx="6" cy="6" rx="4.5" ry="1.8" stroke="{c}" stroke-width="1.1" fill="none"/><ellipse cx="6" cy="6" rx="4.5" ry="1.8" transform="rotate(60 6 6)" stroke="{c}" stroke-width="1.1" fill="none"/>',
-    "db": '<ellipse cx="6" cy="3.2" rx="3.8" ry="1.4" stroke="{c}" stroke-width="1.2" fill="none"/><path d="M2.2 3.2v5.6c0 .8 1.7 1.4 3.8 1.4s3.8-.6 3.8-1.4V3.2" stroke="{c}" stroke-width="1.2" fill="none"/>',
-    "box": '<path d="M6 1.8L10 4v4l-4 2.2L2 8V4l4-2.2z" stroke="{c}" stroke-width="1.2" fill="none"/><path d="M2 4l4 2.2L10 4M6 6.2v4" stroke="{c}" stroke-width="1.1" fill="none"/>',
-    "gear": '<circle cx="6" cy="6" r="2" stroke="{c}" stroke-width="1.3" fill="none"/><path d="M6 1.5v1.3M6 9.2v1.3M1.5 6h1.3M9.2 6h1.3" stroke="{c}" stroke-width="1.3" stroke-linecap="round"/>',
-    "term": '<rect x="1.8" y="2.5" width="8.4" height="7" rx="1.4" stroke="{c}" stroke-width="1.2" fill="none"/><path d="M3.8 5l1.5 1.2-1.5 1.2M6.2 7.4h2" stroke="{c}" stroke-width="1.1" stroke-linecap="round"/>',
-    "cloud": '<path d="M3.5 9h5.2a2 2 0 0 0 .3-3.9 2.7 2.7 0 0 0-5.2-.6A1.8 1.8 0 0 0 3.5 9z" stroke="{c}" stroke-width="1.2" fill="none"/>',
-    "brain": '<circle cx="3.5" cy="4" r="1.2" fill="{c}"/><circle cx="8.5" cy="4" r="1.2" fill="{c}"/><circle cx="6" cy="8.5" r="1.2" fill="{c}"/><path d="M3.5 4l5 0M3.5 4L6 8.5M8.5 4L6 8.5" stroke="{c}" stroke-width="1.1"/>',
-    "eye": '<path d="M1.5 6s1.8-3 4.5-3 4.5 3 4.5 3-1.8 3-4.5 3-4.5-3-4.5-3z" stroke="{c}" stroke-width="1.2" fill="none"/><circle cx="6" cy="6" r="1.3" fill="{c}"/>',
-    "spark": '<path d="M6 1.5l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z" stroke="{c}" stroke-width="1.1" fill="none"/>',
-    "wave": '<path d="M1.5 6h1.8l1.2-3 1.5 6 1.4-4 1 1h2.1" stroke="{c}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
-    "chart": '<path d="M2.5 9.5V6.5M6 9.5V3.5M9.5 9.5V5" stroke="{c}" stroke-width="1.5" stroke-linecap="round"/>',
-}
 
 
 def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
@@ -152,96 +132,41 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
     }
 
 
-def render_pills(items: list[tuple[str, str, str]], y: int) -> str:
-    """Render minimal tech pills with crisp 12x12 vector icons."""
-    x = 0
-    parts: list[str] = []
-    for label, icon_key, accent in items:
-        width = max(46, round(len(label) * 6.2 + 28))
-        icon_svg = ICONS[icon_key].format(c=accent)
-        parts.append(
-            f'<g transform="translate({x}, {y})">'
-            f'<rect width="{width}" height="21" rx="6" fill="#111827" stroke="#1f2937" stroke-width="1"/>'
-            f'<g transform="translate(6, 4.5)">{icon_svg}</g>'
-            f'<text x="22" y="14" class="mono" font-size="9.5" fill="#cbd5e1">{label}</text>'
-            f"</g>"
-        )
-        x += width + 6
-    return "\n      ".join(parts)
-
-
 def render_languages(languages: list[dict[str, Any]]) -> tuple[str, str]:
-    """Render minimal segmented language bar and inline legend."""
-    bar_width = 786.0
+    """Render segmented language bar (364px wide) and clean 2-row legend."""
+    bar_width = 364.0
     x = 0.0
     bars: list[str] = []
     legends: list[str] = []
-    leg_x = 0
     total_pct = sum(l["pct"] for l in languages) or 100.0
 
     for idx, lang in enumerate(languages):
         w = max(8.0, (lang["pct"] / total_pct) * bar_width)
         if idx == len(languages) - 1:
             w = max(8.0, bar_width - x)
-        bars.append(f'<rect x="{x:.1f}" y="0" width="{w:.1f}" height="6" fill="{lang["color"]}"/>')
+        bars.append(f'<rect x="{x:.1f}" y="0" width="{w:.1f}" height="8" fill="{lang["color"]}"/>')
         x += w
 
+        col = idx % 3
+        row = idx // 3
+        lx = col * 124
+        ly = row * 19
         legends.append(
-            f'<g transform="translate({leg_x}, 0)">'
-            f'<circle cx="3.5" cy="4.5" r="3" fill="{lang["color"]}"/>'
-            f'<text x="11" y="8" class="sans" font-size="11" font-weight="500" fill="#cbd5e1">'
+            f'<g transform="translate({lx}, {ly})">'
+            f'<circle cx="4" cy="4.5" r="3.5" fill="{lang["color"]}"/>'
+            f'<text x="12" y="8" class="sans" font-size="11" font-weight="500" fill="#cbd5e1">'
             f'{lang["name"]} <tspan class="mono" font-size="10" fill="#64748b">{lang["pct"]}%</tspan>'
             f"</text></g>"
         )
-        leg_x += len(lang["name"]) * 6.8 + 64
 
     return "\n        ".join(bars), "\n        ".join(legends)
 
 
 def build_svg(stats: dict[str, Any]) -> str:
-    """Assemble the minimalist 850x455 Bento SVG with animated gradient & particles."""
-    row1 = render_pills(
-        [
-            ("C++", "code", "#f472b6"),
-            ("C#", "hash", "#a855f7"),
-            ("Python", "py", "#38bdf8"),
-            ("Java", "cup", "#fb923c"),
-            ("JS / TS", "braces", "#facc15"),
-            (".NET", "code", "#818cf8"),
-        ],
-        0,
-    )
-    row2 = render_pills(
-        [
-            ("Django", "code", "#34d399"),
-            ("React", "atom", "#38bdf8"),
-            ("PostgreSQL", "db", "#60a5fa"),
-            ("SQL Server", "db", "#f87171"),
-            ("Docker", "box", "#38bdf8"),
-        ],
-        0,
-    )
-    row3 = render_pills(
-        [
-            ("CI/CD", "gear", "#a78bfa"),
-            ("Linux", "term", "#fbbf24"),
-            ("CDN", "cloud", "#fb923c"),
-            ("AI / ML", "brain", "#38bdf8"),
-            ("Computer Vision", "eye", "#c084fc"),
-        ],
-        0,
-    )
-    row4 = render_pills(
-        [
-            ("NLP &amp; LLMs", "spark", "#818cf8"),
-            ("Data Science", "chart", "#34d399"),
-            ("Signal Processing", "wave", "#f472b6"),
-        ],
-        0,
-    )
+    """Assemble the 850x310 Hero + Metrics + Languages SVG with rich motion."""
     lang_bars, lang_legends = render_languages(stats["languages"])
 
-    return f"""<svg width="850" height="455" viewBox="0 0 850 455" fill="none" xmlns="http://www.w3.org/2000/svg">
+    return f"""<svg width="850" height="310" viewBox="0 0 850 310" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#38bdf8"/>
@@ -249,34 +174,39 @@ def build_svg(stats: dict[str, Any]) -> str:
       <stop offset="100%" stop-color="#c084fc"/>
     </linearGradient>
     <linearGradient id="ambientSweep" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.10">
-        <animate attributeName="stop-opacity" values="0.06;0.14;0.06" dur="7s" repeatCount="indefinite"/>
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.12">
+        <animate attributeName="stop-opacity" values="0.06;0.16;0.06" dur="6s" repeatCount="indefinite"/>
       </stop>
-      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.11">
-        <animate attributeName="stop-opacity" values="0.12;0.05;0.12" dur="7s" repeatCount="indefinite"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.12">
+        <animate attributeName="stop-opacity" values="0.14;0.05;0.14" dur="6s" repeatCount="indefinite"/>
       </stop>
     </linearGradient>
+    <linearGradient id="shimmerGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
     <linearGradient id="laptopBeam" x1="0.5" y1="0" x2="0.5" y2="1">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
       <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </linearGradient>
     <radialGradient id="orbCyan" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="orbViolet" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.18"/>
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.20"/>
       <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="subtleDots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.8" fill="#334155" opacity="0.4"/>
+    <pattern id="subtleDots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="#334155" opacity="0.45"/>
     </pattern>
     <clipPath id="langBarClip">
-      <rect x="0" y="0" width="786" height="6" rx="3"/>
+      <rect x="0" y="0" width="364" height="8" rx="4"/>
     </clipPath>
     <clipPath id="canvasClip">
-      <rect width="850" height="455" rx="16"/>
+      <rect width="850" height="310" rx="16"/>
     </clipPath>
   </defs>
 
@@ -285,57 +215,57 @@ def build_svg(stats: dict[str, Any]) -> str:
     .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
     @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
     @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
-    .pulse {{ animation: pulse 2.6s ease-in-out infinite; }}
-    .cursor {{ animation: blink 1.1s step-end infinite; }}
+    .pulse {{ animation: pulse 2.2s ease-in-out infinite; }}
+    .cursor {{ animation: blink 1s step-end infinite; }}
   </style>
 
   <g clip-path="url(#canvasClip)">
     <!-- Deep Dark Canvas + Animated Gradient Sweep -->
-    <rect width="850" height="455" fill="#070b13"/>
-    <rect width="850" height="455" fill="url(#ambientSweep)"/>
-    <rect width="850" height="455" fill="url(#subtleDots)"/>
+    <rect width="850" height="310" fill="#070b13"/>
+    <rect width="850" height="310" fill="url(#ambientSweep)"/>
+    <rect width="850" height="310" fill="url(#subtleDots)"/>
 
-    <!-- Drifting Ambient Gradient Orbs -->
-    <circle cx="160" cy="80" r="210" fill="url(#orbCyan)">
-      <animate attributeName="cx" values="140;210;140" dur="14s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="70;110;70" dur="11s" repeatCount="indefinite"/>
+    <!-- Drifting Ambient Orbs -->
+    <circle cx="150" cy="70" r="190" fill="url(#orbCyan)">
+      <animate attributeName="cx" values="120;220;120" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="60;110;60" dur="9s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="710" cy="360" r="220" fill="url(#orbViolet)">
-      <animate attributeName="cx" values="710;640;710" dur="16s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="360;310;360" dur="12s" repeatCount="indefinite"/>
+    <circle cx="700" cy="240" r="200" fill="url(#orbViolet)">
+      <animate attributeName="cx" values="720;620;720" dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="250;190;250" dur="10s" repeatCount="indefinite"/>
     </circle>
 
-    <!-- Floating Ambient Particles Constellation -->
-    <g opacity="0.65">
-      <line x1="80" y1="30" x2="190" y2="55" stroke="#38bdf8" stroke-width="0.6" stroke-opacity="0.2"/>
-      <line x1="480" y1="22" x2="560" y2="60" stroke="#818cf8" stroke-width="0.6" stroke-opacity="0.2"/>
-      <line x1="760" y1="190" x2="820" y2="260" stroke="#c084fc" stroke-width="0.6" stroke-opacity="0.2"/>
-      <circle cx="80" cy="30" r="1.6" fill="#38bdf8">
-        <animate attributeName="cy" values="30;22;30" dur="5s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.2;0.85;0.2" dur="5s" repeatCount="indefinite"/>
+    <!-- Animated Particle Field -->
+    <g opacity="0.75">
+      <line x1="70" y1="28" x2="175" y2="52" stroke="#38bdf8" stroke-width="0.7" stroke-opacity="0.22"/>
+      <line x1="470" y1="22" x2="555" y2="58" stroke="#818cf8" stroke-width="0.7" stroke-opacity="0.22"/>
+      <line x1="765" y1="165" x2="825" y2="235" stroke="#c084fc" stroke-width="0.7" stroke-opacity="0.22"/>
+      <circle cx="70" cy="28" r="1.8" fill="#38bdf8">
+        <animate attributeName="cy" values="28;18;28" dur="4.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.2;0.9;0.2" dur="4.5s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="190" cy="55" r="1.3" fill="#818cf8">
-        <animate attributeName="cy" values="55;63;55" dur="6s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.7;0.2;0.7" dur="6s" repeatCount="indefinite"/>
+      <circle cx="175" cy="52" r="1.4" fill="#818cf8">
+        <animate attributeName="cy" values="52;62;52" dur="5.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0.2;0.8" dur="5.2s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="480" cy="22" r="1.5" fill="#c084fc">
-        <animate attributeName="cx" values="480;492;480" dur="7s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.3;0.9;0.3" dur="4s" repeatCount="indefinite"/>
+      <circle cx="470" cy="22" r="1.6" fill="#c084fc">
+        <animate attributeName="cx" values="470;486;470" dur="6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.3;0.95;0.3" dur="3.8s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="820" cy="260" r="1.6" fill="#38bdf8">
-        <animate attributeName="cy" values="260;248;260" dur="5.5s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.25;0.85;0.25" dur="5.5s" repeatCount="indefinite"/>
+      <circle cx="825" cy="235" r="1.8" fill="#38bdf8">
+        <animate attributeName="cy" values="235;220;235" dur="4.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.25;0.9;0.25" dur="4.8s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="44" cy="410" r="1.4" fill="#818cf8">
-        <animate attributeName="cy" values="410;398;410" dur="6.2s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.2;0.75;0.2" dur="6.2s" repeatCount="indefinite"/>
+      <circle cx="40" cy="280" r="1.5" fill="#818cf8">
+        <animate attributeName="cy" values="280;266;280" dur="5.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.2;0.85;0.2" dur="5.4s" repeatCount="indefinite"/>
       </circle>
     </g>
 
     <!-- CARD 1: HERO IDENTITY (Top-Left: 530x154) -->
     <g transform="translate(12, 12)">
       <rect width="530" height="154" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
-      <path d="M 14 0.6 L 516 0.6" stroke="url(#accentLine)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M 14 0.6 L 516 0.6" stroke="url(#accentLine)" stroke-width="2" stroke-linecap="round"/>
 
       <g transform="translate(24, 22)">
         <rect width="194" height="21" rx="10.5" fill="#111827" stroke="#1f2937" stroke-width="1"/>
@@ -356,15 +286,24 @@ def build_svg(stats: dict[str, Any]) -> str:
       </g>
     </g>
 
-    <!-- CARD 2: DEVELOPER AT LAPTOP ART (Top-Right: 284x154) -->
+    <!-- CARD 2: ANIMATED DEVELOPER AT LAPTOP (Top-Right: 284x154) -->
     <g transform="translate(554, 12)">
       <rect width="284" height="154" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
 
-      <text x="28" y="38" class="mono pulse" font-size="13" font-weight="700" fill="#38bdf8">{{ }}</text>
-      <text x="230" y="36" class="mono pulse" font-size="12" font-weight="700" fill="#818cf8">&lt;/&gt;</text>
+      <!-- Bobbing Code Symbols -->
+      <text x="26" y="38" class="mono" font-size="13" font-weight="700" fill="#38bdf8">
+        {{ }}
+        <animateTransform attributeName="transform" type="translate" values="0 0; 0 -5; 0 0" dur="3.4s" repeatCount="indefinite"/>
+      </text>
+      <text x="228" y="36" class="mono" font-size="12" font-weight="700" fill="#818cf8">
+        &lt;/&gt;
+        <animateTransform attributeName="transform" type="translate" values="0 -3; 0 3; 0 -3" dur="4s" repeatCount="indefinite"/>
+      </text>
 
       <g transform="translate(52, 14)">
-        <polygon points="48,104 132,104 150,36 30,36" fill="url(#laptopBeam)"/>
+        <polygon points="48,104 132,104 150,36 30,36" fill="url(#laptopBeam)">
+          <animate attributeName="opacity" values="0.7;1;0.7" dur="3s" repeatCount="indefinite"/>
+        </polygon>
 
         <g transform="translate(62, 14)">
           <path d="M4,90 C4,64 17,53 30,53 C43,53 56,64 56,90 Z" fill="#151f32" stroke="#25344f" stroke-width="1.1"/>
@@ -375,16 +314,32 @@ def build_svg(stats: dict[str, Any]) -> str:
           <rect x="44" y="26" width="5" height="10" rx="2.5" fill="#38bdf8"/>
         </g>
 
+        <!-- Laptop with Animated Typing Code Bars -->
         <g transform="translate(46, 80)">
           <rect x="6" y="0" width="80" height="42" rx="5" fill="#0b1120" stroke="#38bdf8" stroke-width="1.3"/>
-          <rect x="16" y="9" width="30" height="3" rx="1.5" fill="#38bdf8" opacity="0.9"/>
-          <rect x="16" y="17" width="46" height="3" rx="1.5" fill="#818cf8" opacity="0.85"/>
-          <rect x="16" y="25" width="36" height="3" rx="1.5" fill="#c084fc" opacity="0.8"/>
+          <rect x="16" y="9" width="30" height="3" rx="1.5" fill="#38bdf8">
+            <animate attributeName="width" values="18;44;18" dur="2.8s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="16" y="17" width="46" height="3" rx="1.5" fill="#818cf8">
+            <animate attributeName="width" values="46;24;46" dur="3.3s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="16" y="25" width="36" height="3" rx="1.5" fill="#c084fc">
+            <animate attributeName="width" values="22;48;22" dur="2.5s" repeatCount="indefinite"/>
+          </rect>
           <circle cx="46" cy="34" r="2" fill="#38bdf8" class="pulse"/>
           <path d="M0,42 L92,42 L98,47 L-6,47 Z" fill="#334155"/>
         </g>
 
+        <!-- Coffee Mug + Rising Steam -->
         <g transform="translate(148, 106)">
+          <path d="M4,-2 C4,-6 7,-6 7,-10" stroke="#94a3b8" stroke-width="1.2" fill="none" stroke-linecap="round">
+            <animate attributeName="opacity" values="0;0.75;0" dur="2.4s" repeatCount="indefinite"/>
+            <animateTransform attributeName="transform" type="translate" values="0 2; 0 -5" dur="2.4s" repeatCount="indefinite"/>
+          </path>
+          <path d="M9,-1 C9,-5 12,-5 12,-9" stroke="#94a3b8" stroke-width="1.2" fill="none" stroke-linecap="round">
+            <animate attributeName="opacity" values="0;0.75;0" dur="2.4s" begin="1.1s" repeatCount="indefinite"/>
+            <animateTransform attributeName="transform" type="translate" values="0 2; 0 -5" dur="2.4s" begin="1.1s" repeatCount="indefinite"/>
+          </path>
           <rect x="0" y="0" width="13" height="15" rx="2.5" fill="#151f32" stroke="#475569" stroke-width="1.1"/>
           <path d="M13,4 C17,4 17,11 13,11" stroke="#475569" stroke-width="1.2" fill="none"/>
         </g>
@@ -393,58 +348,63 @@ def build_svg(stats: dict[str, Any]) -> str:
       </g>
     </g>
 
-    <!-- CARD 3: TECH & AI STACK WITH MINIMAL LOGOS (Middle-Left: 500x174) -->
+    <!-- CARD 3: GITHUB METRICS WITH ICONS & PROPER MARGINS (Bottom-Left: 410x120) -->
     <g transform="translate(12, 178)">
-      <rect width="500" height="174" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
-      <text x="20" y="24" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.2">STACK &amp; AI DOMAINS</text>
-      <g transform="translate(20, 36)">
-        {row1}
-        {row2}
-        {row3}
-        {row4}
+      <rect width="410" height="120" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
+      <text x="20" y="23" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.2">GITHUB METRICS</text>
+
+      <!-- Row 1 -->
+      <g transform="translate(20, 38)">
+        <!-- Commit / Activity Icon -->
+        <rect width="26" height="26" rx="7" fill="#111c2d" stroke="#1e3a5f" stroke-width="1"/>
+        <circle cx="13" cy="13" r="3" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
+        <path d="M6 13h4M16 13h4" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+        <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">{stats["contributions"]}</text>
+        <text x="36" y="25" class="mono" font-size="9.5" fill="#38bdf8">Contributions</text>
+
+        <!-- Streak Flame Icon -->
+        <g transform="translate(195, 0)">
+          <rect width="26" height="26" rx="7" fill="#161830" stroke="#312e81" stroke-width="1"/>
+          <path d="M13.5 6.5c0 3-3 4.2-3 7.2a3.5 3.5 0 0 0 7 0c0-2.4-1.5-4.2-4-7.2z" stroke="#818cf8" stroke-width="1.4" fill="none"/>
+          <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">{stats["current_streak"]}d</text>
+          <text x="36" y="25" class="mono" font-size="9.5" fill="#818cf8">Current Streak</text>
+        </g>
+      </g>
+
+      <!-- Row 2 -->
+      <g transform="translate(20, 78)">
+        <!-- Trophy Icon -->
+        <rect width="26" height="26" rx="7" fill="#1e1530" stroke="#4c1d95" stroke-width="1"/>
+        <path d="M9 8h8v3.5a4 4 0 0 1-8 0V8zm4 7.5v3m-3 0h6" stroke="#c084fc" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+        <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">{stats["longest_streak"]}d</text>
+        <text x="36" y="25" class="mono" font-size="9.5" fill="#c084fc">Best Streak</text>
+
+        <!-- Repo Icon (with generous right margin!) -->
+        <g transform="translate(195, 0)">
+          <rect width="26" height="26" rx="7" fill="#0f2321" stroke="#065f46" stroke-width="1"/>
+          <path d="M8.5 7.5h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm0 8.5h10" stroke="#34d399" stroke-width="1.3" fill="none"/>
+          <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">{stats["repos"]}</text>
+          <text x="36" y="25" class="mono" font-size="9.5" fill="#34d399">Public Repos</text>
+        </g>
       </g>
     </g>
 
-    <!-- CARD 4: MINIMAL GITHUB METRICS (Middle-Right: 314x174) -->
-    <g transform="translate(524, 178)">
-      <rect width="314" height="174" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
-      <text x="20" y="24" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.2">GITHUB METRICS</text>
-
-      <g transform="translate(22, 46)">
-        <!-- Top Row -->
-        <text x="0" y="22" class="sans" font-size="22" font-weight="700" fill="#f8fafc">{stats["contributions"]}</text>
-        <text x="0" y="38" class="mono" font-size="10" fill="#38bdf8">Contributions</text>
-
-        <line x1="132" y1="4" x2="132" y2="42" stroke="#1e293b" stroke-width="1"/>
-
-        <text x="150" y="22" class="sans" font-size="22" font-weight="700" fill="#f8fafc">{stats["current_streak"]}d</text>
-        <text x="150" y="38" class="mono" font-size="10" fill="#818cf8">Current Streak</text>
-
-        <!-- Horizontal Divider -->
-        <line x1="0" y1="54" x2="270" y2="54" stroke="#1e293b" stroke-width="1"/>
-
-        <!-- Bottom Row -->
-        <text x="0" y="84" class="sans" font-size="22" font-weight="700" fill="#f8fafc">{stats["longest_streak"]}d</text>
-        <text x="0" y="100" class="mono" font-size="10" fill="#c084fc">Best Streak</text>
-
-        <line x1="132" y1="66" x2="132" y2="104" stroke="#1e293b" stroke-width="1"/>
-
-        <text x="150" y="84" class="sans" font-size="22" font-weight="700" fill="#f8fafc">{stats["repos"]}</text>
-        <text x="150" y="100" class="mono" font-size="10" fill="#34d399">Public Repos</text>
-      </g>
-    </g>
-
-    <!-- CARD 5: MINIMAL TOP LANGUAGES (Bottom-Full: 826x79) -->
-    <g transform="translate(12, 364)">
-      <rect width="826" height="79" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
+    <!-- CARD 4: TOP LANGUAGES WITH ICON & SHIMMER BAR (Bottom-Right: 404x120) -->
+    <g transform="translate(434, 178)">
+      <rect width="404" height="120" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
       <text x="20" y="23" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.2">TOP LANGUAGES</text>
-      <text x="806" y="23" text-anchor="end" class="mono" font-size="10" fill="#475569">@alithz-pro</text>
+      <text x="384" y="23" text-anchor="end" class="mono" font-size="10" fill="#475569">@alithz-pro</text>
 
-      <g transform="translate(20, 35)" clip-path="url(#langBarClip)">
+      <!-- Animated Shimmer Language Bar -->
+      <g transform="translate(20, 38)" clip-path="url(#langBarClip)">
         {lang_bars}
+        <rect x="-80" y="0" width="80" height="8" fill="url(#shimmerGrad)">
+          <animate attributeName="x" values="-80;420" dur="3.2s" repeatCount="indefinite"/>
+        </rect>
       </g>
 
-      <g transform="translate(20, 54)">
+      <!-- 2-Row Legend -->
+      <g transform="translate(20, 62)">
         {lang_legends}
       </g>
     </g>
