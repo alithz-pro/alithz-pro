@@ -1,4 +1,4 @@
-"""Generate unified animated Bento profile.svg (with 3D Neural Core) + 4-slice footer."""
+"""Generate unified animated Bento profile.svg + seamless matching Card 6 footer slices."""
 
 from __future__ import annotations
 
@@ -157,13 +157,10 @@ def _rot_project(
 ) -> tuple[float, float, float]:
     """Rotate 3D point (Y, X, Z) and apply perspective projection."""
     x, y, z = pt
-    # Rotate around Y
     cy_r, sy_r = math.cos(ay), math.sin(ay)
     x, z = x * cy_r + z * sy_r, -x * sy_r + z * cy_r
-    # Rotate around X
     cx_r, sx_r = math.cos(ax), math.sin(ax)
     y, z = y * cx_r - z * sx_r, y * sx_r + z * cx_r
-    # Rotate around Z
     cz_r, sz_r = math.cos(az), math.sin(az)
     x, y = x * cz_r - y * sz_r, x * sz_r + y * cz_r
 
@@ -200,7 +197,6 @@ def render_3d_neural_core() -> str:
     dur = "10s"
     elements: list[str] = []
 
-    # Precompute 36 seamless frames (0 -> 2*pi)
     ico_frames = []
     oct_frames = []
     for f in range(n_frames + 1):
@@ -210,7 +206,6 @@ def render_3d_neural_core() -> str:
         ico_frames.append([_rot_project(v, t, ax_ico, az_ico, scale=41.0) for v in ico_verts])
         oct_frames.append([_rot_project(v, -t, -0.45, 0.25, scale=22.0) for v in oct_verts])
 
-    # Outer 3D Icosahedron edges (depth-shaded opacity)
     for i, j in ico_edges:
         x1s = ";".join(f"{fr[i][0]:.1f}" for fr in ico_frames)
         y1s = ";".join(f"{fr[i][1]:.1f}" for fr in ico_frames)
@@ -232,7 +227,6 @@ def render_3d_neural_core() -> str:
             f"</line>"
         )
 
-    # Inner counter-rotating Octahedron edges
     for i, j in oct_edges:
         x1s = ";".join(f"{fr[i][0]:.1f}" for fr in oct_frames)
         y1s = ";".join(f"{fr[i][1]:.1f}" for fr in oct_frames)
@@ -249,7 +243,6 @@ def render_3d_neural_core() -> str:
             f"</line>"
         )
 
-    # Outer 3D Icosahedron glowing vertices
     for i in range(len(ico_verts)):
         cxs = ";".join(f"{fr[i][0]:.1f}" for fr in ico_frames)
         cys = ";".join(f"{fr[i][1]:.1f}" for fr in ico_frames)
@@ -264,7 +257,6 @@ def render_3d_neural_core() -> str:
             f"</circle>"
         )
 
-    # Two tilted 3D orbital rings + orbiting satellite nodes
     sat_configs = [
         (0.0, "#38bdf8", "6.5s", 0.32, 0.45),
         (math.pi, "#c084fc", "6.5s", 0.32, 0.45),
@@ -352,25 +344,24 @@ def render_skill_grid(skillicons: dict[str, Any]) -> str:
 
 
 def build_profile_svg(stats: dict[str, Any], skillicons: dict[str, Any]) -> str:
-    """Assemble the 850x436 unified Bento SVG with 3D Neural Core."""
+    """Assemble the 850x434 unified Bento SVG on #0d1117 (blends seamlessly with Card 6 footer)."""
     lang_bars, lang_legends = render_languages(stats["languages"])
     skill_grid = render_skill_grid(skillicons)
     neural_core_3d = render_3d_neural_core()
 
-    return f"""<svg width="850" height="436" viewBox="0 0 850 436" fill="none" xmlns="http://www.w3.org/2000/svg">
+    return f"""<svg width="850" height="434" viewBox="0 0 850 434" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#38bdf8"/>
       <stop offset="50%" stop-color="#818cf8"/>
       <stop offset="100%" stop-color="#c084fc"/>
     </linearGradient>
-    <linearGradient id="ambientSweep" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.12">
-        <animate attributeName="stop-opacity" values="0.06;0.16;0.06" dur="6s" repeatCount="indefinite"/>
+    <linearGradient id="cardGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.06">
+        <animate attributeName="stop-opacity" values="0.03;0.09;0.03" dur="6s" repeatCount="indefinite"/>
       </stop>
-      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.12">
-        <animate attributeName="stop-opacity" values="0.14;0.05;0.14" dur="6s" repeatCount="indefinite"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.06">
+        <animate attributeName="stop-opacity" values="0.08;0.03;0.08" dur="6s" repeatCount="indefinite"/>
       </stop>
     </linearGradient>
     <linearGradient id="shimmerGrad" x1="0" y1="0" x2="1" y2="0">
@@ -384,11 +375,11 @@ def build_profile_svg(stats: dict[str, Any], skillicons: dict[str, Any]) -> str:
       <stop offset="100%" stop-color="#0d1320" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="orbCyan" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="orbViolet" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.20"/>
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.15"/>
       <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
     </radialGradient>
     <pattern id="subtleDots" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -396,9 +387,6 @@ def build_profile_svg(stats: dict[str, Any], skillicons: dict[str, Any]) -> str:
     </pattern>
     <clipPath id="langBarClip">
       <rect x="0" y="0" width="364" height="8" rx="4"/>
-    </clipPath>
-    <clipPath id="canvasClip">
-      <path d="M16,0 H834 A16,16 0 0 1 850,16 V436 H0 V16 A16,16 0 0 1 16,0 Z"/>
     </clipPath>
   </defs>
 
@@ -411,153 +399,117 @@ def build_profile_svg(stats: dict[str, Any], skillicons: dict[str, Any]) -> str:
     .cursor {{ animation: blink 1s step-end infinite; }}
   </style>
 
-  <g clip-path="url(#canvasClip)">
-    <rect width="850" height="436" fill="#070b13"/>
-    <rect width="850" height="436" fill="url(#ambientSweep)"/>
-    <rect width="850" height="436" fill="url(#subtleDots)"/>
+  <!-- Seamless GitHub Dark Background (#0d1117) -->
+  <rect width="850" height="434" fill="#0d1117"/>
 
-    <!-- Drifting Ambient Orbs -->
-    <circle cx="150" cy="80" r="210" fill="url(#orbCyan)">
-      <animate attributeName="cx" values="120;230;120" dur="12s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="70;130;70" dur="9s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="700" cy="340" r="220" fill="url(#orbViolet)">
-      <animate attributeName="cx" values="720;610;720" dur="14s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="350;270;350" dur="10s" repeatCount="indefinite"/>
-    </circle>
+  <!-- CARD 1: HERO IDENTITY (Top-Left: 530x146) -->
+  <g transform="translate(12, 12)">
+    <rect width="530" height="146" rx="14" fill="#090e1a" stroke="#1e293b" stroke-width="1"/>
+    <rect width="530" height="146" rx="14" fill="url(#subtleDots)"/>
+    <rect width="530" height="146" rx="14" fill="url(#cardGlow)"/>
+    <circle cx="90" cy="40" r="120" fill="url(#orbCyan)"/>
+    <path d="M 14 0.6 L 516 0.6" stroke="url(#accentLine)" stroke-width="2" stroke-linecap="round"/>
 
-    <!-- Floating Ambient Particles -->
-    <g opacity="0.75">
-      <line x1="70" y1="28" x2="175" y2="52" stroke="#38bdf8" stroke-width="0.7" stroke-opacity="0.22"/>
-      <line x1="470" y1="22" x2="555" y2="58" stroke="#818cf8" stroke-width="0.7" stroke-opacity="0.22"/>
-      <line x1="765" y1="225" x2="825" y2="295" stroke="#c084fc" stroke-width="0.7" stroke-opacity="0.22"/>
-      <circle cx="70" cy="28" r="1.8" fill="#38bdf8">
-        <animate attributeName="cy" values="28;18;28" dur="4.5s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.2;0.9;0.2" dur="4.5s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="175" cy="52" r="1.4" fill="#818cf8">
-        <animate attributeName="cy" values="52;62;52" dur="5.2s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.8;0.2;0.8" dur="5.2s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="470" cy="22" r="1.6" fill="#c084fc">
-        <animate attributeName="cx" values="470;486;470" dur="6s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.3;0.95;0.3" dur="3.8s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="825" cy="295" r="1.8" fill="#38bdf8">
-        <animate attributeName="cy" values="295;280;295" dur="4.8s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.25;0.9;0.25" dur="4.8s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="42" cy="415" r="1.5" fill="#818cf8">
-        <animate attributeName="cy" values="415;402;415" dur="5.4s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.2;0.85;0.2" dur="5.4s" repeatCount="indefinite"/>
-      </circle>
+    <g transform="translate(24, 20)">
+      <rect width="194" height="21" rx="10.5" fill="#111827" stroke="#1f2937" stroke-width="1"/>
+      <circle cx="12" cy="10.5" r="3" fill="#22c55e" class="pulse"/>
+      <text x="22" y="14" class="mono" font-size="9.5" fill="#94a3b8">SBU // COMPUTER SCIENCE</text>
+
+      <text x="0" y="54" class="sans" font-size="30" font-weight="800" fill="#f8fafc" letter-spacing="-0.6">
+        Ali Taherzadeh
+      </text>
+
+      <text x="0" y="78" class="sans" font-size="13.5" font-weight="500" fill="#cbd5e1">
+        Computer Science Student @ <tspan fill="#38bdf8" font-weight="600">Shahid Beheshti University</tspan>
+      </text>
+
+      <text x="0" y="102" class="mono" font-size="11" fill="#64748b">
+        $ software engineering · ai &amp; ml · computer vision · nlp<tspan fill="#38bdf8" class="cursor">_</tspan>
+      </text>
     </g>
+  </g>
 
-    <!-- CARD 1: HERO IDENTITY (Top-Left: 530x146) -->
-    <g transform="translate(12, 12)">
-      <rect width="530" height="146" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
-      <path d="M 14 0.6 L 516 0.6" stroke="url(#accentLine)" stroke-width="2" stroke-linecap="round"/>
+  <!-- CARD 2: 3D ROTATING NEURAL CORE (Top-Right: 284x146) -->
+  <g transform="translate(554, 12)">
+    <rect width="284" height="146" rx="14" fill="#090e1a" stroke="#1e293b" stroke-width="1"/>
+    <rect width="284" height="146" rx="14" fill="url(#subtleDots)"/>
+    <circle cx="142" cy="73" r="64" fill="url(#coreGlow)"/>
+    <ellipse cx="142" cy="73" rx="58" ry="18" transform="rotate(-24 142 73)" stroke="#38bdf8" stroke-width="0.7" stroke-opacity="0.26" stroke-dasharray="3 3" fill="none"/>
+    <ellipse cx="142" cy="73" rx="58" ry="18" transform="rotate(28 142 73)" stroke="#818cf8" stroke-width="0.7" stroke-opacity="0.26" stroke-dasharray="3 3" fill="none"/>
 
-      <g transform="translate(24, 20)">
-        <rect width="194" height="21" rx="10.5" fill="#111827" stroke="#1f2937" stroke-width="1"/>
-        <circle cx="12" cy="10.5" r="3" fill="#22c55e" class="pulse"/>
-        <text x="22" y="14" class="mono" font-size="9.5" fill="#94a3b8">SBU // COMPUTER SCIENCE</text>
+    <text x="16" y="21" class="mono" font-size="8.5" fill="#475569" letter-spacing="1">3D // NEURAL.CORE</text>
+    <circle cx="264" cy="18" r="2.2" fill="#38bdf8" class="pulse"/>
+    <text x="16" y="133" class="mono" font-size="8.5" fill="#475569">AI · CV · NLP</text>
+    <text x="268" y="133" text-anchor="end" class="mono" font-size="8.5" fill="#475569">SBU.CS</text>
 
-        <text x="0" y="54" class="sans" font-size="30" font-weight="800" fill="#f8fafc" letter-spacing="-0.6">
-          Ali Taherzadeh
-        </text>
+    {neural_core_3d}
+  </g>
 
-        <text x="0" y="78" class="sans" font-size="13.5" font-weight="500" fill="#cbd5e1">
-          Computer Science Student @ <tspan fill="#38bdf8" font-weight="600">Shahid Beheshti University</tspan>
-        </text>
+  <!-- CARD 3: GITHUB METRICS WITH ICONS (Middle-Left: 410x118) -->
+  <g transform="translate(12, 170)">
+    <rect width="410" height="118" rx="14" fill="#090e1a" stroke="#1e293b" stroke-width="1"/>
+    <rect width="410" height="118" rx="14" fill="url(#subtleDots)"/>
+    <text x="20" y="23" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.2">GITHUB METRICS</text>
 
-        <text x="0" y="102" class="mono" font-size="11" fill="#64748b">
-          $ software engineering · ai &amp; ml · computer vision · nlp<tspan fill="#38bdf8" class="cursor">_</tspan>
-        </text>
-      </g>
-    </g>
+    <g transform="translate(20, 36)">
+      <rect width="26" height="26" rx="7" fill="#111c2d" stroke="#1e3a5f" stroke-width="1"/>
+      <circle cx="13" cy="13" r="3" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
+      <path d="M6 13h4M16 13h4" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">{stats["contributions"]}</text>
+      <text x="36" y="25" class="mono" font-size="9.5" fill="#38bdf8">Contributions</text>
 
-    <!-- CARD 2: 3D ROTATING NEURAL CORE & ORBITAL RINGS (Top-Right: 284x146) -->
-    <g transform="translate(554, 12)">
-      <rect width="284" height="146" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
-
-      <!-- Subtle Core Radial Glow & Orbital Ellipses -->
-      <circle cx="142" cy="73" r="64" fill="url(#coreGlow)"/>
-      <ellipse cx="142" cy="73" rx="58" ry="18" transform="rotate(-24 142 73)" stroke="#38bdf8" stroke-width="0.7" stroke-opacity="0.26" stroke-dasharray="3 3" fill="none"/>
-      <ellipse cx="142" cy="73" rx="58" ry="18" transform="rotate(28 142 73)" stroke="#818cf8" stroke-width="0.7" stroke-opacity="0.26" stroke-dasharray="3 3" fill="none"/>
-
-      <!-- Corner HUD Telemetry -->
-      <text x="16" y="21" class="mono" font-size="8.5" fill="#475569" letter-spacing="1">3D // NEURAL.CORE</text>
-      <circle cx="264" cy="18" r="2.2" fill="#38bdf8" class="pulse"/>
-      <text x="16" y="133" class="mono" font-size="8.5" fill="#475569">AI · CV · NLP</text>
-      <text x="268" y="133" text-anchor="end" class="mono" font-size="8.5" fill="#475569">SBU.CS</text>
-
-      <!-- True 3D Projected Rotating Wireframe & Satellites -->
-      {neural_core_3d}
-    </g>
-
-    <!-- CARD 3: GITHUB METRICS WITH ICONS (Middle-Left: 410x118) -->
-    <g transform="translate(12, 170)">
-      <rect width="410" height="118" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
-      <text x="20" y="23" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.2">GITHUB METRICS</text>
-
-      <g transform="translate(20, 36)">
-        <rect width="26" height="26" rx="7" fill="#111c2d" stroke="#1e3a5f" stroke-width="1"/>
-        <circle cx="13" cy="13" r="3" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
-        <path d="M6 13h4M16 13h4" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
-        <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">{stats["contributions"]}</text>
-        <text x="36" y="25" class="mono" font-size="9.5" fill="#38bdf8">Contributions</text>
-
-        <g transform="translate(195, 0)">
-          <rect width="26" height="26" rx="7" fill="#161830" stroke="#312e81" stroke-width="1"/>
-          <path d="M13.5 6.5c0 3-3 4.2-3 7.2a3.5 3.5 0 0 0 7 0c0-2.4-1.5-4.2-4-7.2z" stroke="#818cf8" stroke-width="1.4" fill="none"/>
-          <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">{stats["current_streak"]}d</text>
-          <text x="36" y="25" class="mono" font-size="9.5" fill="#818cf8">Current Streak</text>
-        </g>
-      </g>
-
-      <g transform="translate(20, 76)">
-        <rect width="26" height="26" rx="7" fill="#1e1530" stroke="#4c1d95" stroke-width="1"/>
-        <path d="M9 8h8v3.5a4 4 0 0 1-8 0V8zm4 7.5v3m-3 0h6" stroke="#c084fc" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-        <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">{stats["longest_streak"]}d</text>
-        <text x="36" y="25" class="mono" font-size="9.5" fill="#c084fc">Best Streak</text>
-
-        <g transform="translate(195, 0)">
-          <rect width="26" height="26" rx="7" fill="#0f2321" stroke="#065f46" stroke-width="1"/>
-          <path d="M8.5 7.5h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm0 8.5h10" stroke="#34d399" stroke-width="1.3" fill="none"/>
-          <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">{stats["repos"]}</text>
-          <text x="36" y="25" class="mono" font-size="9.5" fill="#34d399">Public Repos</text>
-        </g>
+      <g transform="translate(195, 0)">
+        <rect width="26" height="26" rx="7" fill="#161830" stroke="#312e81" stroke-width="1"/>
+        <path d="M13.5 6.5c0 3-3 4.2-3 7.2a3.5 3.5 0 0 0 7 0c0-2.4-1.5-4.2-4-7.2z" stroke="#818cf8" stroke-width="1.4" fill="none"/>
+        <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">{stats["current_streak"]}d</text>
+        <text x="36" y="25" class="mono" font-size="9.5" fill="#818cf8">Current Streak</text>
       </g>
     </g>
 
-    <!-- CARD 4: TOP LANGUAGES WITH SHIMMER BAR (Middle-Right: 404x118) -->
-    <g transform="translate(434, 170)">
-      <rect width="404" height="118" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
-      <text x="20" y="23" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.2">TOP LANGUAGES</text>
-      <text x="384" y="23" text-anchor="end" class="mono" font-size="10" fill="#475569">@alithz-pro</text>
+    <g transform="translate(20, 76)">
+      <rect width="26" height="26" rx="7" fill="#1e1530" stroke="#4c1d95" stroke-width="1"/>
+      <path d="M9 8h8v3.5a4 4 0 0 1-8 0V8zm4 7.5v3m-3 0h6" stroke="#c084fc" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">{stats["longest_streak"]}d</text>
+      <text x="36" y="25" class="mono" font-size="9.5" fill="#c084fc">Best Streak</text>
 
-      <g transform="translate(20, 38)" clip-path="url(#langBarClip)">
-        {lang_bars}
-        <rect x="-80" y="0" width="80" height="8" fill="url(#shimmerGrad)">
-          <animate attributeName="x" values="-80;420" dur="3.2s" repeatCount="indefinite"/>
-        </rect>
-      </g>
-
-      <g transform="translate(20, 62)">
-        {lang_legends}
+      <g transform="translate(195, 0)">
+        <rect width="26" height="26" rx="7" fill="#0f2321" stroke="#065f46" stroke-width="1"/>
+        <path d="M8.5 7.5h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm0 8.5h10" stroke="#34d399" stroke-width="1.3" fill="none"/>
+        <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">{stats["repos"]}</text>
+        <text x="36" y="25" class="mono" font-size="9.5" fill="#34d399">Public Repos</text>
       </g>
     </g>
+  </g>
 
-    <!-- CARD 5: TECH STACK & AI DOMAINS — SYMMETRICAL 10x2 AUTHENTIC SKILL-ICONS (Bottom: 826x130) -->
-    <g transform="translate(12, 300)">
-      <rect width="826" height="130" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
-      <text x="20" y="23" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.2">TECH STACK &amp; AI DOMAINS</text>
-      <text x="806" y="23" text-anchor="end" class="mono" font-size="9.5" fill="#475569">SQL Server · NLP &amp; LLMs · Data Science · Signal Processing</text>
+  <!-- CARD 4: TOP LANGUAGES WITH SHIMMER BAR (Middle-Right: 404x118) -->
+  <g transform="translate(434, 170)">
+    <rect width="404" height="118" rx="14" fill="#090e1a" stroke="#1e293b" stroke-width="1"/>
+    <rect width="404" height="118" rx="14" fill="url(#subtleDots)"/>
+    <text x="20" y="23" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.2">TOP LANGUAGES</text>
+    <text x="384" y="23" text-anchor="end" class="mono" font-size="10" fill="#475569">@alithz-pro</text>
 
-      <g transform="translate(0, 36)">
-        {skill_grid}
-      </g>
+    <g transform="translate(20, 38)" clip-path="url(#langBarClip)">
+      {lang_bars}
+      <rect x="-80" y="0" width="80" height="8" fill="url(#shimmerGrad)">
+        <animate attributeName="x" values="-80;420" dur="3.2s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <g transform="translate(20, 62)">
+      {lang_legends}
+    </g>
+  </g>
+
+  <!-- CARD 5: TECH STACK & AI DOMAINS (Bottom of profile.svg: 826x130) -->
+  <g transform="translate(12, 300)">
+    <rect width="826" height="130" rx="14" fill="#090e1a" stroke="#1e293b" stroke-width="1"/>
+    <rect width="826" height="130" rx="14" fill="url(#subtleDots)"/>
+    <circle cx="720" cy="65" r="110" fill="url(#orbViolet)"/>
+    <text x="20" y="23" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.2">TECH STACK &amp; AI DOMAINS</text>
+    <text x="806" y="23" text-anchor="end" class="mono" font-size="9.5" fill="#475569">SQL Server · NLP &amp; LLMs · Data Science · Signal Processing</text>
+
+    <g transform="translate(0, 36)">
+      {skill_grid}
     </g>
   </g>
 </svg>
@@ -565,7 +517,7 @@ def build_profile_svg(stats: dict[str, Any], skillicons: dict[str, Any]) -> str:
 
 
 def build_footer_slices(skillicons: dict[str, Any], simpleicons: dict[str, Any]) -> None:
-    """Generate 4 seamless footer slices: quote + CONTACT label on left, 3 well-spaced social icons on right."""
+    """Generate 4 seamless slices forming Card 6 (exact same #090e1a + #1e293b Bento card style & 12px gap)."""
     telegram_d = simpleicons.get("telegram", {}).get("d", "")
     telegram_icon = (
         '<rect width="256" height="256" rx="60" fill="#242938"/>'
@@ -574,75 +526,86 @@ def build_footer_slices(skillicons: dict[str, Any], simpleicons: dict[str, Any])
     li = skillicons["linkedin"]
     gm = skillicons["gmail"]
 
-    quote_svg = """<svg width="598" height="62" viewBox="0 0 598 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+    # Left 598px slice: 12px outer #0d1117 margin + left-rounded Card 6 (#090e1a, border #1e293b)
+    quote_svg = """<svg width="598" height="68" viewBox="0 0 598 68" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <pattern id="subtleDots" width="20" height="20" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="0.85" fill="#334155" opacity="0.45"/>
     </pattern>
-    <linearGradient id="footerGlow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.05"/>
+    <linearGradient id="cardGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.04"/>
     </linearGradient>
-    <clipPath id="sliceClip">
-      <path d="M0,0 H598 V62 H16 A16,16 0 0 1 0,46 Z"/>
+    <clipPath id="cardLeftClip">
+      <path d="M26,4 H598 V60 H26 A14,14 0 0 1 12,46 V18 A14,14 0 0 1 26,4 Z"/>
     </clipPath>
   </defs>
-  <g clip-path="url(#sliceClip)">
-    <rect width="598" height="62" fill="#070b13"/>
-    <rect width="598" height="62" fill="url(#footerGlow)"/>
-    <rect width="598" height="62" fill="url(#subtleDots)"/>
-    <circle cx="14" cy="31" r="2.2" fill="#38bdf8" opacity="0.8">
-      <animate attributeName="opacity" values="0.3;0.95;0.3" dur="3.5s" repeatCount="indefinite"/>
-    </circle>
-    <text x="24" y="34.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748b">
-      // <tspan fill="#94a3b8" font-style="italic">"Comprehensiveness is the enemy of comprehensibility."</tspan> <tspan fill="#64748b">— M. Fowler</tspan>
-    </text>
-    <text x="576" y="34.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.4">CONTACT</text>
-    <line x1="590" y1="18" x2="590" y2="44" stroke="#1e293b" stroke-width="1"/>
+  <rect width="598" height="68" fill="#0d1117"/>
+  <g clip-path="url(#cardLeftClip)">
+    <rect x="12" y="4" width="586" height="56" fill="#090e1a"/>
+    <rect x="12" y="4" width="586" height="56" fill="url(#subtleDots)"/>
+    <rect x="12" y="4" width="586" height="56" fill="url(#cardGlow)"/>
   </g>
+  <!-- Top, left & bottom 1px card border -->
+  <path d="M598,4.5 H26 A13.5,13.5 0 0 0 12.5,18 V46 A13.5,13.5 0 0 0 26,59.5 H598" stroke="#1e293b" stroke-width="1" fill="none"/>
+
+  <circle cx="28" cy="32" r="2.2" fill="#38bdf8" opacity="0.8">
+    <animate attributeName="opacity" values="0.3;0.95;0.3" dur="3.5s" repeatCount="indefinite"/>
+  </circle>
+  <text x="40" y="35.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748b">
+    // <tspan fill="#94a3b8" font-style="italic">"Comprehensiveness is the enemy of comprehensibility."</tspan> <tspan fill="#64748b">— M. Fowler</tspan>
+  </text>
+  <text x="576" y="35.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.4">CONTACT</text>
+  <line x1="590" y1="18" x2="590" y2="46" stroke="#1e293b" stroke-width="1"/>
 </svg>
 """
     (ASSETS_DIR / "footer-quote.svg").write_text(quote_svg, encoding="utf-8")
 
-    icon_slices = [
-        ("footer-linkedin.svg", "M0,0 H84 V62 H0 Z", "LinkedIn (in/alithz-pro)", li["viewBox"], li["inner"], ""),
-        ("footer-telegram.svg", "M0,0 H84 V62 H0 Z", "Telegram (t.me/alithz-pro)", "0 0 256 256", telegram_icon, ""),
-        (
-            "footer-email.svg",
-            "M0,0 H84 V46 A16,16 0 0 1 68,62 H0 Z",
-            "Email (alithz.pro@gmail.com)",
-            gm["viewBox"],
-            gm["inner"],
-            '<circle cx="72" cy="14" r="1.4" fill="#c084fc"><animate attributeName="opacity" values="0.25;0.9;0.25" dur="4.6s" repeatCount="indefinite"/></circle>',
-        ),
+    # Middle 2 slices (80px each) + Right slice (92px with 12px outer margin) -> 598 + 80 + 80 + 92 = 850px!
+    middle_slices = [
+        ("footer-linkedin.svg", "LinkedIn (in/alithz-pro)", li["viewBox"], li["inner"]),
+        ("footer-telegram.svg", "Telegram (t.me/alithz-pro)", "0 0 256 256", telegram_icon),
     ]
-
-    for fname, clip_d, title, vb, inner, particle in icon_slices:
-        svg = f"""<svg width="84" height="62" viewBox="0 0 84 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+    for fname, title, vb, inner in middle_slices:
+        svg = f"""<svg width="80" height="68" viewBox="0 0 80 68" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <pattern id="subtleDots" width="20" height="20" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="0.85" fill="#334155" opacity="0.45"/>
     </pattern>
-    <linearGradient id="footerGlow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.08"/>
-    </linearGradient>
-    <clipPath id="sliceClip">
-      <path d="{clip_d}"/>
-    </clipPath>
   </defs>
-  <g clip-path="url(#sliceClip)">
-    <rect width="84" height="62" fill="#070b13"/>
-    <rect width="84" height="62" fill="url(#footerGlow)"/>
-    <rect width="84" height="62" fill="url(#subtleDots)"/>
-    {particle}
-    <g><title>{title}</title>
-      <svg x="24" y="13" width="36" height="36" viewBox="{vb}">{inner}</svg>
-    </g>
+  <rect width="80" height="68" fill="#0d1117"/>
+  <rect x="0" y="4" width="80" height="56" fill="#090e1a"/>
+  <rect x="0" y="4" width="80" height="56" fill="url(#subtleDots)"/>
+  <line x1="0" y1="4.5" x2="80" y2="4.5" stroke="#1e293b" stroke-width="1"/>
+  <line x1="0" y1="59.5" x2="80" y2="59.5" stroke="#1e293b" stroke-width="1"/>
+  <g><title>{title}</title>
+    <svg x="22" y="14" width="36" height="36" viewBox="{vb}">{inner}</svg>
   </g>
 </svg>
 """
         (ASSETS_DIR / fname).write_text(svg, encoding="utf-8")
+
+    email_svg = f"""<svg width="92" height="68" viewBox="0 0 92 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="subtleDots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="#334155" opacity="0.45"/>
+    </pattern>
+    <clipPath id="cardRightClip">
+      <path d="M0,4 H66 A14,14 0 0 1 80,18 V46 A14,14 0 0 1 66,60 H0 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="92" height="68" fill="#0d1117"/>
+  <g clip-path="url(#cardRightClip)">
+    <rect x="0" y="4" width="80" height="56" fill="#090e1a"/>
+    <rect x="0" y="4" width="80" height="56" fill="url(#subtleDots)"/>
+  </g>
+  <path d="M0,4.5 H66 A13.5,13.5 0 0 1 79.5,18 V46 A13.5,13.5 0 0 1 66,59.5 H0" stroke="#1e293b" stroke-width="1" fill="none"/>
+  <g><title>Email (alithz.pro@gmail.com)</title>
+    <svg x="22" y="14" width="36" height="36" viewBox="{gm['viewBox']}">{gm['inner']}</svg>
+  </g>
+</svg>
+"""
+    (ASSETS_DIR / "footer-email.svg").write_text(email_svg, encoding="utf-8")
 
 
 def main() -> None:
@@ -653,7 +616,7 @@ def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     (ASSETS_DIR / "profile.svg").write_text(build_profile_svg(stats, skillicons), encoding="utf-8")
     build_footer_slices(skillicons, simpleicons)
-    print(f"Generated 3D neural-core profile.svg and 4-slice footer for {USERNAME}: {stats}")
+    print(f"Generated unified Bento profile.svg and seamless Card 6 footer for {USERNAME}: {stats}")
 
 
 if __name__ == "__main__":

@@ -1,28 +1,24 @@
-<svg width="84" height="62" viewBox="0 0 84 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="92" height="68" viewBox="0 0 92 68" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <pattern id="subtleDots" width="20" height="20" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="0.85" fill="#334155" opacity="0.45"/>
     </pattern>
-    <linearGradient id="footerGlow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.08"/>
-    </linearGradient>
-    <clipPath id="sliceClip">
-      <path d="M0,0 H84 V46 A16,16 0 0 1 68,62 H0 Z"/>
+    <clipPath id="cardRightClip">
+      <path d="M0,4 H66 A14,14 0 0 1 80,18 V46 A14,14 0 0 1 66,60 H0 Z"/>
     </clipPath>
   </defs>
-  <g clip-path="url(#sliceClip)">
-    <rect width="84" height="62" fill="#070b13"/>
-    <rect width="84" height="62" fill="url(#footerGlow)"/>
-    <rect width="84" height="62" fill="url(#subtleDots)"/>
-    <circle cx="72" cy="14" r="1.4" fill="#c084fc"><animate attributeName="opacity" values="0.25;0.9;0.25" dur="4.6s" repeatCount="indefinite"/></circle>
-    <g><title>Email (alithz.pro@gmail.com)</title>
-      <svg x="24" y="13" width="36" height="36" viewBox="0 0 256 256"><rect width="256" height="256" rx="60" fill="#242938"/>
+  <rect width="92" height="68" fill="#0d1117"/>
+  <g clip-path="url(#cardRightClip)">
+    <rect x="0" y="4" width="80" height="56" fill="#090e1a"/>
+    <rect x="0" y="4" width="80" height="56" fill="url(#subtleDots)"/>
+  </g>
+  <path d="M0,4.5 H66 A13.5,13.5 0 0 1 79.5,18 V46 A13.5,13.5 0 0 1 66,59.5 H0" stroke="#1e293b" stroke-width="1" fill="none"/>
+  <g><title>Email (alithz.pro@gmail.com)</title>
+    <svg x="22" y="14" width="36" height="36" viewBox="0 0 256 256"><rect width="256" height="256" rx="60" fill="#242938"/>
 <path d="M41.6364 203.028H73.4545V125.755L28 91.6646V189.392C28 196.937 34.1136 203.028 41.6364 203.028Z" fill="#4285F4"/>
 <path d="M182.545 203.028H214.364C221.909 203.028 228 196.915 228 189.392V91.6646L182.545 125.755" fill="#34A853"/>
 <path d="M182.545 66.6643V125.755L228 91.6643V73.4825C228 56.6189 208.75 47.0052 195.273 57.1189" fill="#FBBC04"/>
 <path d="M73.4545 125.755V66.6646L128 107.574L182.545 66.6646V125.755L128 166.665" fill="#EA4335"/>
 <path d="M28 73.4825V91.6643L73.4545 125.755V66.6643L60.7273 57.1189C47.2273 47.0052 28 56.6189 28 73.4825Z" fill="#C5221F"/></svg>
-    </g>
   </g>
 </svg>

@@ -1,27 +1,31 @@
-<svg width="598" height="62" viewBox="0 0 598 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="598" height="68" viewBox="0 0 598 68" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <pattern id="subtleDots" width="20" height="20" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="0.85" fill="#334155" opacity="0.45"/>
     </pattern>
-    <linearGradient id="footerGlow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.05"/>
+    <linearGradient id="cardGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.04"/>
     </linearGradient>
-    <clipPath id="sliceClip">
-      <path d="M0,0 H598 V62 H16 A16,16 0 0 1 0,46 Z"/>
+    <clipPath id="cardLeftClip">
+      <path d="M26,4 H598 V60 H26 A14,14 0 0 1 12,46 V18 A14,14 0 0 1 26,4 Z"/>
     </clipPath>
   </defs>
-  <g clip-path="url(#sliceClip)">
-    <rect width="598" height="62" fill="#070b13"/>
-    <rect width="598" height="62" fill="url(#footerGlow)"/>
-    <rect width="598" height="62" fill="url(#subtleDots)"/>
-    <circle cx="14" cy="31" r="2.2" fill="#38bdf8" opacity="0.8">
-      <animate attributeName="opacity" values="0.3;0.95;0.3" dur="3.5s" repeatCount="indefinite"/>
-    </circle>
-    <text x="24" y="34.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748b">
-      // <tspan fill="#94a3b8" font-style="italic">"Comprehensiveness is the enemy of comprehensibility."</tspan> <tspan fill="#64748b">— M. Fowler</tspan>
-    </text>
-    <text x="576" y="34.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.4">CONTACT</text>
-    <line x1="590" y1="18" x2="590" y2="44" stroke="#1e293b" stroke-width="1"/>
+  <rect width="598" height="68" fill="#0d1117"/>
+  <g clip-path="url(#cardLeftClip)">
+    <rect x="12" y="4" width="586" height="56" fill="#090e1a"/>
+    <rect x="12" y="4" width="586" height="56" fill="url(#subtleDots)"/>
+    <rect x="12" y="4" width="586" height="56" fill="url(#cardGlow)"/>
   </g>
+  <!-- Top, left & bottom 1px card border -->
+  <path d="M598,4.5 H26 A13.5,13.5 0 0 0 12.5,18 V46 A13.5,13.5 0 0 0 26,59.5 H598" stroke="#1e293b" stroke-width="1" fill="none"/>
+
+  <circle cx="28" cy="32" r="2.2" fill="#38bdf8" opacity="0.8">
+    <animate attributeName="opacity" values="0.3;0.95;0.3" dur="3.5s" repeatCount="indefinite"/>
+  </circle>
+  <text x="40" y="35.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748b">
+    // <tspan fill="#94a3b8" font-style="italic">"Comprehensiveness is the enemy of comprehensibility."</tspan> <tspan fill="#64748b">— M. Fowler</tspan>
+  </text>
+  <text x="576" y="35.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.4">CONTACT</text>
+  <line x1="590" y1="18" x2="590" y2="46" stroke="#1e293b" stroke-width="1"/>
 </svg>
