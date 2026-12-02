@@ -191,7 +191,7 @@
         <rect width="26" height="26" rx="7" fill="#111c2d" stroke="#1e3a5f" stroke-width="1"/>
         <circle cx="13" cy="13" r="3" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
         <path d="M6 13h4M16 13h4" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
-        <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">139</text>
+        <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">142</text>
         <text x="36" y="25" class="mono" font-size="9.5" fill="#38bdf8">Contributions</text>
 
         <!-- Streak Flame Icon -->
@@ -215,61 +215,37 @@
         <g transform="translate(195, 0)">
           <rect width="26" height="26" rx="7" fill="#0f2321" stroke="#065f46" stroke-width="1"/>
           <path d="M8.5 7.5h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm0 8.5h10" stroke="#34d399" stroke-width="1.3" fill="none"/>
-          <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">12</text>
+          <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">10</text>
           <text x="36" y="25" class="mono" font-size="9.5" fill="#34d399">Public Repos</text>
         </g>
       </g>
     </g>
 
-    <!-- CARD 4: MINIMAL GITHUB METRICS (Middle-Right: 314x174) -->
-    <g transform="translate(524, 178)">
-      <rect width="314" height="174" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
-      <text x="20" y="24" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.2">GITHUB METRICS</text>
-
-      <g transform="translate(22, 46)">
-        <!-- Top Row -->
-        <text x="0" y="22" class="sans" font-size="22" font-weight="700" fill="#f8fafc">141</text>
-        <text x="0" y="38" class="mono" font-size="10" fill="#38bdf8">Contributions</text>
-
-        <line x1="132" y1="4" x2="132" y2="42" stroke="#1e293b" stroke-width="1"/>
-
-        <text x="150" y="22" class="sans" font-size="22" font-weight="700" fill="#f8fafc">2d</text>
-        <text x="150" y="38" class="mono" font-size="10" fill="#818cf8">Current Streak</text>
-
-        <!-- Horizontal Divider -->
-        <line x1="0" y1="54" x2="270" y2="54" stroke="#1e293b" stroke-width="1"/>
-
-        <!-- Bottom Row -->
-        <text x="0" y="84" class="sans" font-size="22" font-weight="700" fill="#f8fafc">5d</text>
-        <text x="0" y="100" class="mono" font-size="10" fill="#c084fc">Best Streak</text>
-
-        <line x1="132" y1="66" x2="132" y2="104" stroke="#1e293b" stroke-width="1"/>
-
-        <text x="150" y="84" class="sans" font-size="22" font-weight="700" fill="#f8fafc">10</text>
-        <text x="150" y="100" class="mono" font-size="10" fill="#34d399">Public Repos</text>
-      </g>
-    </g>
-
-    <!-- CARD 5: MINIMAL TOP LANGUAGES (Bottom-Full: 826x79) -->
-    <g transform="translate(12, 364)">
-      <rect width="826" height="79" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
+    <!-- CARD 4: TOP LANGUAGES WITH ICON & SHIMMER BAR (Bottom-Right: 404x120) -->
+    <g transform="translate(434, 178)">
+      <rect width="404" height="120" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
       <text x="20" y="23" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.2">TOP LANGUAGES</text>
       <text x="384" y="23" text-anchor="end" class="mono" font-size="10" fill="#475569">@alithz-pro</text>
 
-      <g transform="translate(20, 35)" clip-path="url(#langBarClip)">
-        <rect x="0.0" y="0" width="571.3" height="6" fill="#DA5B0B"/>
-        <rect x="571.3" y="0" width="112.9" height="6" fill="#b07219"/>
-        <rect x="684.1" y="0" width="47.5" height="6" fill="#3572A5"/>
-        <rect x="731.7" y="0" width="28.9" height="6" fill="#f34b7d"/>
-        <rect x="760.5" y="0" width="25.5" height="6" fill="#7355dd"/>
+      <!-- Animated Shimmer Language Bar -->
+      <g transform="translate(20, 38)" clip-path="url(#langBarClip)">
+        <rect x="0.0" y="0" width="264.5" height="8" fill="#DA5B0B"/>
+        <rect x="264.5" y="0" width="52.3" height="8" fill="#b07219"/>
+        <rect x="316.8" y="0" width="22.0" height="8" fill="#3572A5"/>
+        <rect x="338.8" y="0" width="13.4" height="8" fill="#f34b7d"/>
+        <rect x="352.2" y="0" width="11.8" height="8" fill="#7355dd"/>
+        <rect x="-80" y="0" width="80" height="8" fill="url(#shimmerGrad)">
+          <animate attributeName="x" values="-80;420" dur="3.2s" repeatCount="indefinite"/>
+        </rect>
       </g>
 
-      <g transform="translate(20, 54)">
-        <g transform="translate(0, 0)"><circle cx="3.5" cy="4.5" r="3" fill="#DA5B0B"/><text x="11" y="8" class="sans" font-size="11" font-weight="500" fill="#cbd5e1">Jupyter Notebook <tspan class="mono" font-size="10" fill="#64748b">67.3%</tspan></text></g>
-        <g transform="translate(172.8, 0)"><circle cx="3.5" cy="4.5" r="3" fill="#b07219"/><text x="11" y="8" class="sans" font-size="11" font-weight="500" fill="#cbd5e1">Java <tspan class="mono" font-size="10" fill="#64748b">13.3%</tspan></text></g>
-        <g transform="translate(264.0, 0)"><circle cx="3.5" cy="4.5" r="3" fill="#3572A5"/><text x="11" y="8" class="sans" font-size="11" font-weight="500" fill="#cbd5e1">Python <tspan class="mono" font-size="10" fill="#64748b">5.6%</tspan></text></g>
-        <g transform="translate(368.8, 0)"><circle cx="3.5" cy="4.5" r="3" fill="#f34b7d"/><text x="11" y="8" class="sans" font-size="11" font-weight="500" fill="#cbd5e1">C++ <tspan class="mono" font-size="10" fill="#64748b">3.4%</tspan></text></g>
-        <g transform="translate(453.20000000000005, 0)"><circle cx="3.5" cy="4.5" r="3" fill="#7355dd"/><text x="11" y="8" class="sans" font-size="11" font-weight="500" fill="#cbd5e1">C# <tspan class="mono" font-size="10" fill="#64748b">3.0%</tspan></text></g>
+      <!-- 2-Row Legend -->
+      <g transform="translate(20, 62)">
+        <g transform="translate(0, 0)"><circle cx="4" cy="4.5" r="3.5" fill="#DA5B0B"/><text x="12" y="8" class="sans" font-size="11" font-weight="500" fill="#cbd5e1">Jupyter Notebook <tspan class="mono" font-size="10" fill="#64748b">67.3%</tspan></text></g>
+        <g transform="translate(124, 0)"><circle cx="4" cy="4.5" r="3.5" fill="#b07219"/><text x="12" y="8" class="sans" font-size="11" font-weight="500" fill="#cbd5e1">Java <tspan class="mono" font-size="10" fill="#64748b">13.3%</tspan></text></g>
+        <g transform="translate(248, 0)"><circle cx="4" cy="4.5" r="3.5" fill="#3572A5"/><text x="12" y="8" class="sans" font-size="11" font-weight="500" fill="#cbd5e1">Python <tspan class="mono" font-size="10" fill="#64748b">5.6%</tspan></text></g>
+        <g transform="translate(0, 19)"><circle cx="4" cy="4.5" r="3.5" fill="#f34b7d"/><text x="12" y="8" class="sans" font-size="11" font-weight="500" fill="#cbd5e1">C++ <tspan class="mono" font-size="10" fill="#64748b">3.4%</tspan></text></g>
+        <g transform="translate(124, 19)"><circle cx="4" cy="4.5" r="3.5" fill="#7355dd"/><text x="12" y="8" class="sans" font-size="11" font-weight="500" fill="#cbd5e1">C# <tspan class="mono" font-size="10" fill="#64748b">3.0%</tspan></text></g>
       </g>
     </g>
   </g>
