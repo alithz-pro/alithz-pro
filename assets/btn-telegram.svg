@@ -1,9 +1,7 @@
-<svg width="175" height="38" viewBox="0 0 175 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0.75" y="0.75" width="173.5" height="36.5" rx="10" fill="#0e1422" stroke="#26334d" stroke-width="1.2"/>
-  <rect x="1" y="1" width="173" height="1.5" rx="1" fill="#818cf8" opacity="0.45"/>
-  <g transform="translate(18, 9)">
-    <path fill="#818cf8" d="M17.8 3.6 2.6 9.5c-1 .4-1 1-.2 1.2l3.9 1.2 9-5.7c.4-.3.8-.1.5.2l-7.3 6.6-.3 4c.4 0 .6-.2.8-.4l1.9-1.8 3.9 2.9c.7.4 1.2.2 1.4-.7l2.5-11.8c.3-1-.4-1.5-1-.9z"/>
+<svg width="265" height="42" viewBox="0 0 265 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.75" y="0.75" width="263.5" height="40.5" rx="11" fill="#0d1320" stroke="#1e293b" stroke-width="1.2"/>
+  <g transform="translate(20, 11) scale(0.833)">
+    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="#26A5E4"/>
   </g>
-  <text x="50" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">Telegram</text>
-  <text x="155" y="23" text-anchor="end" font-family="ui-monospace, monospace" font-size="11" fill="#818cf8">↗</text>
+  <text x="52" y="25.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600" fill="#e2e8f0">t.me/alithz-pro</text>
 </svg>
