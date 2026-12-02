@@ -1,9 +1,34 @@
 <div align="center">
 
-<!-- UNIFIED BENTO PROFILE CARD (850x446 — Official Logos, Rich Motion, Zero Scroll) -->
+<!-- HERO + ANIMATED ART + METRICS + TOP LANGUAGES (850x300) -->
 <img src="./assets/profile.svg" width="100%" alt="Ali Taherzadeh — CS Student @ Shahid Beheshti University" />
 
-<!-- SEAMLESS CLICKABLE CONTACT CARDS (Zero whitespace between <a> tags = zero underline bug) -->
-<p><a href="https://www.linkedin.com/in/alithz-pro" target="_blank"><img src="./assets/btn-linkedin.svg" width="31%" alt="in/alithz-pro" /></a><a href="https://t.me/alithz-pro" target="_blank"><img src="./assets/btn-telegram.svg" width="31%" alt="t.me/alithz-pro" /></a><a href="mailto:alithz.pro@gmail.com"><img src="./assets/btn-email.svg" width="34%" alt="alithz.pro@gmail.com" /></a></p>
+<!-- LABEL-FREE AUTHENTIC COLORED LOGOS (2 clean rows of 9) -->
+<p>
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=cpp,cs,py,java,js,ts,dotnet,django,react,postgres,docker,githubactions,linux,cloudflare,pytorch,tensorflow,opencv,sklearn&perline=9&theme=dark" width="420" alt="Tech & AI Stack" />
+  </a>
+</p>
+
+<!-- 3 CENTERED ICON-ONLY CONTACT LOGOS (Table layout = zero underline gap) -->
+<table border="0" cellspacing="0" cellpadding="8">
+  <tr>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/alithz-pro" target="_blank">
+        <img src="./assets/btn-linkedin.svg" width="44" height="44" alt="LinkedIn" />
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://t.me/alithz-pro" target="_blank">
+        <img src="./assets/btn-telegram.svg" width="44" height="44" alt="Telegram" />
+      </a>
+    </td>
+    <td align="center">
+      <a href="mailto:alithz.pro@gmail.com">
+        <img src="./assets/btn-email.svg" width="44" height="44" alt="Email" />
+      </a>
+    </td>
+  </tr>
+</table>
 
 </div>
