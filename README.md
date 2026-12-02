@@ -1,6 +1,6 @@
 <div align="center">
 
-<!-- HERO BANNER (850x175 Animated Cyber-Bento SVG) -->
+<!-- HERO BANNER (850x185 Animated Cyber-Bento SVG) -->
 <img src="./assets/hero.svg" width="100%" alt="Ali Taherzadeh - CS Student @ Shahid Beheshti University" />
 
 <!-- MAIN BENTO GRID: Fits on 1 Desktop Screen (No Scroll) -->
@@ -15,7 +15,7 @@
       <sub><b>Also:</b> SQL Server · CI/CD · Server Admin · CDN</sub>
       <br /><br />
       <a href="https://www.linkedin.com/in/alithz-pro" target="_blank">
-        <img src="https://img.shields.io/badge/LinkedIn-0f172a?style=flat-square&logo=linkedin&logoColor=38bdf8" alt="LinkedIn" />
+        <img src="https://img.shields.io/badge/LinkedIn-0f172a?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzM4YmRmOCIgZD0iTTE5IDNhMiAyIDAgMCAxIDIgMnYxNGEyIDIgMCAwIDEtMiAySDVhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMTRtLS41IDE1di01LjNhMy4yIDMuMiAwIDAgMC0zLjQtMy40Yy0xIDAtMS44LjUtMi4yIDEuMnYtMWgtMnY5LjVoMnYtNC45YzAtMS40LjgtMi42IDIuMi0yLjZzMS44IDEuMiAxLjggMi42djQuOWgydjBNNi41IDguMmExLjUgMS41IDAgMSAwIDAtMyAxLjUgMS41IDAgMCAwIDAgM20xLjUgOC41aC0zdi05LjVoM3Y5LjV6Ii8+PC9zdmc+" alt="LinkedIn" />
       </a>
       <a href="https://t.me/alithz-pro" target="_blank">
         <img src="https://img.shields.io/badge/Telegram-0f172a?style=flat-square&logo=telegram&logoColor=38bdf8" alt="Telegram" />
@@ -29,13 +29,13 @@
     </td>
   </tr>
 
-  <!-- ROW 2: GitHub Stats (Left) | Top Languages (Right) -->
+  <!-- ROW 2: GitHub Stats (Left) | Top Languages (Right) — Served locally via GitHub Actions -->
   <tr>
-    <td width="55%" valign="middle" align="center">
-      <img src="https://github-readme-stats.vercel.app/api?username=alithz-pro&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=38BDF8&icon_color=818CF8&text_color=CBD5E1&ring_color=38BDF8" width="100%" alt="GitHub Stats" />
+    <td width="52%" valign="middle" align="center">
+      <img src="./profile-summary-card-output/tokyonight/3-stats.svg" width="100%" alt="GitHub Stats" />
     </td>
-    <td width="45%" valign="middle" align="center">
-      <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=alithz-pro&layout=compact&langs_count=6&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=38BDF8&text_color=CBD5E1" width="100%" alt="Top Languages" />
+    <td width="48%" valign="middle" align="center">
+      <img src="./profile-summary-card-output/tokyonight/1-repos-per-language.svg" width="100%" alt="Top Languages" />
     </td>
   </tr>
 </table>
