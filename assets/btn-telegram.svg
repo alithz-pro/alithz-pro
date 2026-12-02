@@ -1,0 +1,9 @@
+<svg width="175" height="38" viewBox="0 0 175 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.75" y="0.75" width="173.5" height="36.5" rx="10" fill="#0e1422" stroke="#26334d" stroke-width="1.2"/>
+  <rect x="1" y="1" width="173" height="1.5" rx="1" fill="#818cf8" opacity="0.45"/>
+  <g transform="translate(18, 9)">
+    <path fill="#818cf8" d="M17.8 3.6 2.6 9.5c-1 .4-1 1-.2 1.2l3.9 1.2 9-5.7c.4-.3.8-.1.5.2l-7.3 6.6-.3 4c.4 0 .6-.2.8-.4l1.9-1.8 3.9 2.9c.7.4 1.2.2 1.4-.7l2.5-11.8c.3-1-.4-1.5-1-.9z"/>
+  </g>
+  <text x="50" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">Telegram</text>
+  <text x="155" y="23" text-anchor="end" font-family="ui-monospace, monospace" font-size="11" fill="#818cf8">↗</text>
+</svg>
