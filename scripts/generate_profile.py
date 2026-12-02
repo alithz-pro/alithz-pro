@@ -1,8 +1,9 @@
-"""Generate unified animated Bento profile.svg + seamless 4-slice footer with quote & contact."""
+"""Generate unified animated Bento profile.svg (with 3D Neural Core) + 4-slice footer."""
 
 from __future__ import annotations
 
 import json
+import math
 import os
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -144,6 +145,160 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
     }
 
 
+def _rot_project(
+    pt: tuple[float, float, float],
+    ay: float,
+    ax: float,
+    az: float,
+    scale: float,
+    cx: float = 142.0,
+    cy: float = 73.0,
+    cam_d: float = 4.2,
+) -> tuple[float, float, float]:
+    """Rotate 3D point (Y, X, Z) and apply perspective projection."""
+    x, y, z = pt
+    # Rotate around Y
+    cy_r, sy_r = math.cos(ay), math.sin(ay)
+    x, z = x * cy_r + z * sy_r, -x * sy_r + z * cy_r
+    # Rotate around X
+    cx_r, sx_r = math.cos(ax), math.sin(ax)
+    y, z = y * cx_r - z * sx_r, y * sx_r + z * cx_r
+    # Rotate around Z
+    cz_r, sz_r = math.cos(az), math.sin(az)
+    x, y = x * cz_r - y * sz_r, x * sz_r + y * cz_r
+
+    persp = cam_d / (cam_d - z)
+    return cx + x * scale * persp, cy + y * scale * persp, z
+
+
+def render_3d_neural_core() -> str:
+    """Render a 60fps Three.js-style 3D rotating icosahedron + inner octahedron + orbital rings."""
+    phi = (1.0 + math.sqrt(5.0)) / 2.0
+    norm = math.sqrt(1.0 + phi * phi)
+    raw_ico = [
+        (-1, phi, 0), (1, phi, 0), (-1, -phi, 0), (1, -phi, 0),
+        (0, -1, phi), (0, 1, phi), (0, -1, -phi), (0, 1, -phi),
+        (phi, 0, -1), (phi, 0, 1), (-phi, 0, -1), (-phi, 0, 1),
+    ]
+    ico_verts = [(x / norm, y / norm, z / norm) for x, y, z in raw_ico]
+    ico_edges = [
+        (i, j)
+        for i in range(len(ico_verts))
+        for j in range(i + 1, len(ico_verts))
+        if math.dist(ico_verts[i], ico_verts[j]) < 1.15
+    ]
+
+    oct_verts = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]
+    oct_edges = [
+        (i, j)
+        for i in range(len(oct_verts))
+        for j in range(i + 1, len(oct_verts))
+        if math.dist(oct_verts[i], oct_verts[j]) < 1.5
+    ]
+
+    n_frames = 36
+    dur = "10s"
+    elements: list[str] = []
+
+    # Precompute 36 seamless frames (0 -> 2*pi)
+    ico_frames = []
+    oct_frames = []
+    for f in range(n_frames + 1):
+        t = (f / n_frames) * 2.0 * math.pi
+        ax_ico = 0.36 + 0.14 * math.sin(t)
+        az_ico = 0.18 * math.cos(t)
+        ico_frames.append([_rot_project(v, t, ax_ico, az_ico, scale=41.0) for v in ico_verts])
+        oct_frames.append([_rot_project(v, -t, -0.45, 0.25, scale=22.0) for v in oct_verts])
+
+    # Outer 3D Icosahedron edges (depth-shaded opacity)
+    for i, j in ico_edges:
+        x1s = ";".join(f"{fr[i][0]:.1f}" for fr in ico_frames)
+        y1s = ";".join(f"{fr[i][1]:.1f}" for fr in ico_frames)
+        x2s = ";".join(f"{fr[j][0]:.1f}" for fr in ico_frames)
+        y2s = ";".join(f"{fr[j][1]:.1f}" for fr in ico_frames)
+        ops = ";".join(
+            f"{max(0.16, min(0.92, 0.48 + ((fr[i][2] + fr[j][2]) * 0.28))):.2f}"
+            for fr in ico_frames
+        )
+        elements.append(
+            f'<line x1="{ico_frames[0][i][0]:.1f}" y1="{ico_frames[0][i][1]:.1f}" '
+            f'x2="{ico_frames[0][j][0]:.1f}" y2="{ico_frames[0][j][1]:.1f}" '
+            f'stroke="#38bdf8" stroke-width="1.05" stroke-linecap="round">'
+            f'<animate attributeName="x1" values="{x1s}" dur="{dur}" repeatCount="indefinite"/>'
+            f'<animate attributeName="y1" values="{y1s}" dur="{dur}" repeatCount="indefinite"/>'
+            f'<animate attributeName="x2" values="{x2s}" dur="{dur}" repeatCount="indefinite"/>'
+            f'<animate attributeName="y2" values="{y2s}" dur="{dur}" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="{ops}" dur="{dur}" repeatCount="indefinite"/>'
+            f"</line>"
+        )
+
+    # Inner counter-rotating Octahedron edges
+    for i, j in oct_edges:
+        x1s = ";".join(f"{fr[i][0]:.1f}" for fr in oct_frames)
+        y1s = ";".join(f"{fr[i][1]:.1f}" for fr in oct_frames)
+        x2s = ";".join(f"{fr[j][0]:.1f}" for fr in oct_frames)
+        y2s = ";".join(f"{fr[j][1]:.1f}" for fr in oct_frames)
+        elements.append(
+            f'<line x1="{oct_frames[0][i][0]:.1f}" y1="{oct_frames[0][i][1]:.1f}" '
+            f'x2="{oct_frames[0][j][0]:.1f}" y2="{oct_frames[0][j][1]:.1f}" '
+            f'stroke="#a855f7" stroke-width="1.15" stroke-opacity="0.72" stroke-linecap="round">'
+            f'<animate attributeName="x1" values="{x1s}" dur="{dur}" repeatCount="indefinite"/>'
+            f'<animate attributeName="y1" values="{y1s}" dur="{dur}" repeatCount="indefinite"/>'
+            f'<animate attributeName="x2" values="{x2s}" dur="{dur}" repeatCount="indefinite"/>'
+            f'<animate attributeName="y2" values="{y2s}" dur="{dur}" repeatCount="indefinite"/>'
+            f"</line>"
+        )
+
+    # Outer 3D Icosahedron glowing vertices
+    for i in range(len(ico_verts)):
+        cxs = ";".join(f"{fr[i][0]:.1f}" for fr in ico_frames)
+        cys = ";".join(f"{fr[i][1]:.1f}" for fr in ico_frames)
+        rs = ";".join(f"{max(1.3, min(3.1, 2.1 + fr[i][2] * 0.8)):.2f}" for fr in ico_frames)
+        ops = ";".join(f"{max(0.25, min(1.0, 0.58 + fr[i][2] * 0.4)):.2f}" for fr in ico_frames)
+        elements.append(
+            f'<circle cx="{ico_frames[0][i][0]:.1f}" cy="{ico_frames[0][i][1]:.1f}" r="2.2" fill="#e0f2fe">'
+            f'<animate attributeName="cx" values="{cxs}" dur="{dur}" repeatCount="indefinite"/>'
+            f'<animate attributeName="cy" values="{cys}" dur="{dur}" repeatCount="indefinite"/>'
+            f'<animate attributeName="r" values="{rs}" dur="{dur}" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="{ops}" dur="{dur}" repeatCount="indefinite"/>'
+            f"</circle>"
+        )
+
+    # Two tilted 3D orbital rings + orbiting satellite nodes
+    sat_configs = [
+        (0.0, "#38bdf8", "6.5s", 0.32, 0.45),
+        (math.pi, "#c084fc", "6.5s", 0.32, 0.45),
+        (0.5 * math.pi, "#818cf8", "8.5s", -0.38, -0.52),
+        (1.5 * math.pi, "#34d399", "8.5s", -0.38, -0.52),
+    ]
+    for phase, color, s_dur, tilt_x, tilt_z in sat_configs:
+        s_pts = []
+        for f in range(n_frames + 1):
+            ang = phase + (f / n_frames) * 2.0 * math.pi
+            px, py, pz = _rot_project(
+                (math.cos(ang), 0.0, math.sin(ang)),
+                0.0,
+                tilt_x,
+                tilt_z,
+                scale=57.0,
+            )
+            s_pts.append((px, py, pz))
+        cxs = ";".join(f"{p[0]:.1f}" for p in s_pts)
+        cys = ";".join(f"{p[1]:.1f}" for p in s_pts)
+        rs = ";".join(f"{max(1.6, min(3.2, 2.3 + p[2] * 0.7)):.2f}" for p in s_pts)
+        ops = ";".join(f"{max(0.25, min(1.0, 0.6 + p[2] * 0.4)):.2f}" for p in s_pts)
+        elements.append(
+            f'<circle cx="{s_pts[0][0]:.1f}" cy="{s_pts[0][1]:.1f}" r="2.4" fill="{color}">'
+            f'<animate attributeName="cx" values="{cxs}" dur="{s_dur}" repeatCount="indefinite"/>'
+            f'<animate attributeName="cy" values="{cys}" dur="{s_dur}" repeatCount="indefinite"/>'
+            f'<animate attributeName="r" values="{rs}" dur="{s_dur}" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="{ops}" dur="{s_dur}" repeatCount="indefinite"/>'
+            f"</circle>"
+        )
+
+    return "\n      ".join(elements)
+
+
 def render_languages(languages: list[dict[str, Any]]) -> tuple[str, str]:
     """Render segmented language bar (364px wide) and clean 2-row legend."""
     bar_width = 364.0
@@ -197,9 +352,10 @@ def render_skill_grid(skillicons: dict[str, Any]) -> str:
 
 
 def build_profile_svg(stats: dict[str, Any], skillicons: dict[str, Any]) -> str:
-    """Assemble the 850x436 unified Bento SVG (top rounded, bottom flush with footer)."""
+    """Assemble the 850x436 unified Bento SVG with 3D Neural Core."""
     lang_bars, lang_legends = render_languages(stats["languages"])
     skill_grid = render_skill_grid(skillicons)
+    neural_core_3d = render_3d_neural_core()
 
     return f"""<svg width="850" height="436" viewBox="0 0 850 436" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -222,10 +378,11 @@ def build_profile_svg(stats: dict[str, Any], skillicons: dict[str, Any]) -> str:
       <stop offset="50%" stop-color="#ffffff" stop-opacity="0.35"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="laptopBeam" x1="0.5" y1="0" x2="0.5" y2="1">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-    </linearGradient>
+    <radialGradient id="coreGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#818cf8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0d1320" stop-opacity="0"/>
+    </radialGradient>
     <radialGradient id="orbCyan" cx="0.5" cy="0.5" r="0.5">
       <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
@@ -320,63 +477,23 @@ def build_profile_svg(stats: dict[str, Any], skillicons: dict[str, Any]) -> str:
       </g>
     </g>
 
-    <!-- CARD 2: ANIMATED DEVELOPER AT LAPTOP (Top-Right: 284x146) -->
+    <!-- CARD 2: 3D ROTATING NEURAL CORE & ORBITAL RINGS (Top-Right: 284x146) -->
     <g transform="translate(554, 12)">
       <rect width="284" height="146" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
 
-      <text x="26" y="36" class="mono" font-size="13" font-weight="700" fill="#38bdf8">
-        {{ }}
-        <animateTransform attributeName="transform" type="translate" values="0 0; 0 -5; 0 0" dur="3.4s" repeatCount="indefinite"/>
-      </text>
-      <text x="228" y="34" class="mono" font-size="12" font-weight="700" fill="#818cf8">
-        &lt;/&gt;
-        <animateTransform attributeName="transform" type="translate" values="0 -3; 0 3; 0 -3" dur="4s" repeatCount="indefinite"/>
-      </text>
+      <!-- Subtle Core Radial Glow & Orbital Ellipses -->
+      <circle cx="142" cy="73" r="64" fill="url(#coreGlow)"/>
+      <ellipse cx="142" cy="73" rx="58" ry="18" transform="rotate(-24 142 73)" stroke="#38bdf8" stroke-width="0.7" stroke-opacity="0.26" stroke-dasharray="3 3" fill="none"/>
+      <ellipse cx="142" cy="73" rx="58" ry="18" transform="rotate(28 142 73)" stroke="#818cf8" stroke-width="0.7" stroke-opacity="0.26" stroke-dasharray="3 3" fill="none"/>
 
-      <g transform="translate(52, 10)">
-        <polygon points="48,104 132,104 150,36 30,36" fill="url(#laptopBeam)">
-          <animate attributeName="opacity" values="0.7;1;0.7" dur="3s" repeatCount="indefinite"/>
-        </polygon>
+      <!-- Corner HUD Telemetry -->
+      <text x="16" y="21" class="mono" font-size="8.5" fill="#475569" letter-spacing="1">3D // NEURAL.CORE</text>
+      <circle cx="264" cy="18" r="2.2" fill="#38bdf8" class="pulse"/>
+      <text x="16" y="133" class="mono" font-size="8.5" fill="#475569">AI · CV · NLP</text>
+      <text x="268" y="133" text-anchor="end" class="mono" font-size="8.5" fill="#475569">SBU.CS</text>
 
-        <g transform="translate(62, 14)">
-          <path d="M4,90 C4,64 17,53 30,53 C43,53 56,64 56,90 Z" fill="#151f32" stroke="#25344f" stroke-width="1.1"/>
-          <circle cx="30" cy="30" r="15" fill="#0b1120" stroke="#475569" stroke-width="1.3"/>
-          <path d="M16,27 C16,17 23,13 31,14 C39,15 44,20 44,27 C38,22 22,22 16,27 Z" fill="#334155"/>
-          <path d="M14,30 C14,18 21,12 30,12 C39,12 46,18 46,30" stroke="#38bdf8" stroke-width="2" fill="none"/>
-          <rect x="11" y="26" width="5" height="10" rx="2.5" fill="#38bdf8"/>
-          <rect x="44" y="26" width="5" height="10" rx="2.5" fill="#38bdf8"/>
-        </g>
-
-        <g transform="translate(46, 80)">
-          <rect x="6" y="0" width="80" height="42" rx="5" fill="#0b1120" stroke="#38bdf8" stroke-width="1.3"/>
-          <rect x="16" y="9" width="30" height="3" rx="1.5" fill="#38bdf8">
-            <animate attributeName="width" values="18;44;18" dur="2.8s" repeatCount="indefinite"/>
-          </rect>
-          <rect x="16" y="17" width="46" height="3" rx="1.5" fill="#818cf8">
-            <animate attributeName="width" values="46;24;46" dur="3.3s" repeatCount="indefinite"/>
-          </rect>
-          <rect x="16" y="25" width="36" height="3" rx="1.5" fill="#c084fc">
-            <animate attributeName="width" values="22;48;22" dur="2.5s" repeatCount="indefinite"/>
-          </rect>
-          <circle cx="46" cy="34" r="2" fill="#38bdf8" class="pulse"/>
-          <path d="M0,42 L92,42 L98,47 L-6,47 Z" fill="#334155"/>
-        </g>
-
-        <g transform="translate(148, 106)">
-          <path d="M4,-2 C4,-6 7,-6 7,-10" stroke="#94a3b8" stroke-width="1.2" fill="none" stroke-linecap="round">
-            <animate attributeName="opacity" values="0;0.75;0" dur="2.4s" repeatCount="indefinite"/>
-            <animateTransform attributeName="transform" type="translate" values="0 2; 0 -5" dur="2.4s" repeatCount="indefinite"/>
-          </path>
-          <path d="M9,-1 C9,-5 12,-5 12,-9" stroke="#94a3b8" stroke-width="1.2" fill="none" stroke-linecap="round">
-            <animate attributeName="opacity" values="0;0.75;0" dur="2.4s" begin="1.1s" repeatCount="indefinite"/>
-            <animateTransform attributeName="transform" type="translate" values="0 2; 0 -5" dur="2.4s" begin="1.1s" repeatCount="indefinite"/>
-          </path>
-          <rect x="0" y="0" width="13" height="15" rx="2.5" fill="#151f32" stroke="#475569" stroke-width="1.1"/>
-          <path d="M13,4 C17,4 17,11 13,11" stroke="#475569" stroke-width="1.2" fill="none"/>
-        </g>
-
-        <line x1="12" y1="127" x2="174" y2="127" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round"/>
-      </g>
+      <!-- True 3D Projected Rotating Wireframe & Satellites -->
+      {neural_core_3d}
     </g>
 
     <!-- CARD 3: GITHUB METRICS WITH ICONS (Middle-Left: 410x118) -->
@@ -457,7 +574,6 @@ def build_footer_slices(skillicons: dict[str, Any], simpleicons: dict[str, Any])
     li = skillicons["linkedin"]
     gm = skillicons["gmail"]
 
-    # Left 598px slice: quote + CONTACT label
     quote_svg = """<svg width="598" height="62" viewBox="0 0 598 62" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <pattern id="subtleDots" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -488,24 +604,9 @@ def build_footer_slices(skillicons: dict[str, Any], simpleicons: dict[str, Any])
 """
     (ASSETS_DIR / "footer-quote.svg").write_text(quote_svg, encoding="utf-8")
 
-    # Right 3 slices: 84px each (598 + 84 + 84 + 84 = 850px), 36px centered icons -> 48px gap!
     icon_slices = [
-        (
-            "footer-linkedin.svg",
-            "M0,0 H84 V62 H0 Z",
-            "LinkedIn (in/alithz-pro)",
-            li["viewBox"],
-            li["inner"],
-            "",
-        ),
-        (
-            "footer-telegram.svg",
-            "M0,0 H84 V62 H0 Z",
-            "Telegram (t.me/alithz-pro)",
-            "0 0 256 256",
-            telegram_icon,
-            "",
-        ),
+        ("footer-linkedin.svg", "M0,0 H84 V62 H0 Z", "LinkedIn (in/alithz-pro)", li["viewBox"], li["inner"], ""),
+        ("footer-telegram.svg", "M0,0 H84 V62 H0 Z", "Telegram (t.me/alithz-pro)", "0 0 256 256", telegram_icon, ""),
         (
             "footer-email.svg",
             "M0,0 H84 V46 A16,16 0 0 1 68,62 H0 Z",
@@ -552,7 +653,7 @@ def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     (ASSETS_DIR / "profile.svg").write_text(build_profile_svg(stats, skillicons), encoding="utf-8")
     build_footer_slices(skillicons, simpleicons)
-    print(f"Generated 20-icon profile.svg and 4-slice footer for {USERNAME}: {stats}")
+    print(f"Generated 3D neural-core profile.svg and 4-slice footer for {USERNAME}: {stats}")
 
 
 if __name__ == "__main__":
