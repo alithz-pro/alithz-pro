@@ -1,23 +1,23 @@
-<svg width="284" height="60" viewBox="0 0 284 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="84" height="62" viewBox="0 0 84 62" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <pattern id="subtleDots" width="20" height="20" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="0.85" fill="#334155" opacity="0.45"/>
     </pattern>
     <linearGradient id="footerGlow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.06"/>
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.05"/>
       <stop offset="100%" stop-color="#c084fc" stop-opacity="0.08"/>
     </linearGradient>
     <clipPath id="sliceClip">
-      <path d="M0,0 H284 V44 A16,16 0 0 1 268,60 H0 Z"/>
+      <path d="M0,0 H84 V46 A16,16 0 0 1 68,62 H0 Z"/>
     </clipPath>
   </defs>
   <g clip-path="url(#sliceClip)">
-    <rect width="284" height="60" fill="#070b13"/>
-    <rect width="284" height="60" fill="url(#footerGlow)"/>
-    <rect width="284" height="60" fill="url(#subtleDots)"/>
-    <circle cx="220" cy="32" r="1.5" fill="#c084fc"><animate attributeName="opacity" values="0.25;0.9;0.25" dur="5s" repeatCount="indefinite"/></circle>
+    <rect width="84" height="62" fill="#070b13"/>
+    <rect width="84" height="62" fill="url(#footerGlow)"/>
+    <rect width="84" height="62" fill="url(#subtleDots)"/>
+    <circle cx="72" cy="14" r="1.4" fill="#c084fc"><animate attributeName="opacity" values="0.25;0.9;0.25" dur="4.6s" repeatCount="indefinite"/></circle>
     <g><title>Email (alithz.pro@gmail.com)</title>
-      <svg x="20" y="10" width="40" height="40" viewBox="0 0 256 256"><rect width="256" height="256" rx="60" fill="#242938"/>
+      <svg x="24" y="13" width="36" height="36" viewBox="0 0 256 256"><rect width="256" height="256" rx="60" fill="#242938"/>
 <path d="M41.6364 203.028H73.4545V125.755L28 91.6646V189.392C28 196.937 34.1136 203.028 41.6364 203.028Z" fill="#4285F4"/>
 <path d="M182.545 203.028H214.364C221.909 203.028 228 196.915 228 189.392V91.6646L182.545 125.755" fill="#34A853"/>
 <path d="M182.545 66.6643V125.755L228 91.6643V73.4825C228 56.6189 208.75 47.0052 195.273 57.1189" fill="#FBBC04"/>

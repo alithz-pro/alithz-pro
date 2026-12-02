@@ -1,4 +1,4 @@
-"""Generate unified animated Bento profile.svg + seamless dotted-bg footer slices."""
+"""Generate unified animated Bento profile.svg + seamless 4-slice footer with quote & contact."""
 
 from __future__ import annotations
 
@@ -50,8 +50,8 @@ query($login: String!) {
 """
 
 TECH_KEYS = [
-    "cpp", "cs", "py", "java", "js", "ts", "dotnet", "django", "react",
-    "postgres", "docker", "githubactions", "linux", "cloudflare", "pytorch", "tensorflow", "opencv", "sklearn",
+    "cpp", "cs", "py", "java", "js", "ts", "dotnet", "django", "react", "postgres",
+    "docker", "githubactions", "linux", "nginx", "cloudflare", "pytorch", "tensorflow", "opencv", "sklearn", "matlab",
 ]
 
 
@@ -175,22 +175,22 @@ def render_languages(languages: list[dict[str, Any]]) -> tuple[str, str]:
 
 
 def render_skill_grid(skillicons: dict[str, Any]) -> str:
-    """Embed 18 authentic multi-color skill-icons in a label-free 9x2 grid."""
+    """Embed 20 authentic multi-color skill-icons in a symmetrical 10x2 grid."""
     nodes: list[str] = []
     for idx, key in enumerate(TECH_KEYS):
         info = skillicons.get(key)
         if not info:
             continue
-        col = idx % 9
-        row = idx // 9
-        x = 18 + col * 88
+        col = idx % 10
+        row = idx // 10
+        x = 24 + col * 82
         y = row * 46
         vb = info["viewBox"]
         label = info["label"]
         inner = info["inner"]
         nodes.append(
             f'<g><title>{label}</title>'
-            f'<svg x="{x}" y="{y}" width="38" height="38" viewBox="{vb}">{inner}</svg>'
+            f'<svg x="{x}" y="{y}" width="36" height="36" viewBox="{vb}">{inner}</svg>'
             f"</g>"
         )
     return "\n        ".join(nodes)
@@ -432,13 +432,13 @@ def build_profile_svg(stats: dict[str, Any], skillicons: dict[str, Any]) -> str:
       </g>
     </g>
 
-    <!-- CARD 5: TECH STACK & AI DOMAINS — LABEL-FREE AUTHENTIC SKILL-ICONS (Bottom: 826x130) -->
+    <!-- CARD 5: TECH STACK & AI DOMAINS — SYMMETRICAL 10x2 AUTHENTIC SKILL-ICONS (Bottom: 826x130) -->
     <g transform="translate(12, 300)">
       <rect width="826" height="130" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
       <text x="20" y="23" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.2">TECH STACK &amp; AI DOMAINS</text>
       <text x="806" y="23" text-anchor="end" class="mono" font-size="9.5" fill="#475569">SQL Server · NLP &amp; LLMs · Data Science · Signal Processing</text>
 
-      <g transform="translate(18, 36)">
+      <g transform="translate(0, 36)">
         {skill_grid}
       </g>
     </g>
@@ -448,7 +448,7 @@ def build_profile_svg(stats: dict[str, Any], skillicons: dict[str, Any]) -> str:
 
 
 def build_footer_slices(skillicons: dict[str, Any], simpleicons: dict[str, Any]) -> None:
-    """Generate 3 seamless footer slices sharing the exact dotted-gradient background."""
+    """Generate 4 seamless footer slices: quote + CONTACT label on left, 3 well-spaced social icons on right."""
     telegram_d = simpleicons.get("telegram", {}).get("d", "")
     telegram_icon = (
         '<rect width="256" height="256" rx="60" fill="#242938"/>'
@@ -457,22 +457,50 @@ def build_footer_slices(skillicons: dict[str, Any], simpleicons: dict[str, Any])
     li = skillicons["linkedin"]
     gm = skillicons["gmail"]
 
-    slices = [
+    # Left 598px slice: quote + CONTACT label
+    quote_svg = """<svg width="598" height="62" viewBox="0 0 598 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="subtleDots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="#334155" opacity="0.45"/>
+    </pattern>
+    <linearGradient id="footerGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.05"/>
+    </linearGradient>
+    <clipPath id="sliceClip">
+      <path d="M0,0 H598 V62 H16 A16,16 0 0 1 0,46 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#sliceClip)">
+    <rect width="598" height="62" fill="#070b13"/>
+    <rect width="598" height="62" fill="url(#footerGlow)"/>
+    <rect width="598" height="62" fill="url(#subtleDots)"/>
+    <circle cx="14" cy="31" r="2.2" fill="#38bdf8" opacity="0.8">
+      <animate attributeName="opacity" values="0.3;0.95;0.3" dur="3.5s" repeatCount="indefinite"/>
+    </circle>
+    <text x="26" y="34.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748b">
+      // <tspan fill="#94a3b8" font-style="italic">"First, solve the problem. Then, write the code."</tspan>
+    </text>
+    <text x="576" y="34.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.4">CONTACT</text>
+    <line x1="590" y1="18" x2="590" y2="44" stroke="#1e293b" stroke-width="1"/>
+  </g>
+</svg>
+"""
+    (ASSETS_DIR / "footer-quote.svg").write_text(quote_svg, encoding="utf-8")
+
+    # Right 3 slices: 84px each (598 + 84 + 84 + 84 = 850px), 36px centered icons -> 48px gap!
+    icon_slices = [
         (
             "footer-linkedin.svg",
-            284,
-            "M0,0 H284 V60 H16 A16,16 0 0 1 0,44 Z",
-            224,
+            "M0,0 H84 V62 H0 Z",
             "LinkedIn (in/alithz-pro)",
             li["viewBox"],
             li["inner"],
-            '<circle cx="70" cy="30" r="1.5" fill="#38bdf8"><animate attributeName="opacity" values="0.2;0.85;0.2" dur="4.5s" repeatCount="indefinite"/></circle>',
+            "",
         ),
         (
             "footer-telegram.svg",
-            282,
-            "M0,0 H282 V60 H0 Z",
-            121,
+            "M0,0 H84 V62 H0 Z",
             "Telegram (t.me/alithz-pro)",
             "0 0 256 256",
             telegram_icon,
@@ -480,37 +508,35 @@ def build_footer_slices(skillicons: dict[str, Any], simpleicons: dict[str, Any])
         ),
         (
             "footer-email.svg",
-            284,
-            "M0,0 H284 V44 A16,16 0 0 1 268,60 H0 Z",
-            20,
+            "M0,0 H84 V46 A16,16 0 0 1 68,62 H0 Z",
             "Email (alithz.pro@gmail.com)",
             gm["viewBox"],
             gm["inner"],
-            '<circle cx="220" cy="32" r="1.5" fill="#c084fc"><animate attributeName="opacity" values="0.25;0.9;0.25" dur="5s" repeatCount="indefinite"/></circle>',
+            '<circle cx="72" cy="14" r="1.4" fill="#c084fc"><animate attributeName="opacity" values="0.25;0.9;0.25" dur="4.6s" repeatCount="indefinite"/></circle>',
         ),
     ]
 
-    for fname, width, clip_path_d, icon_x, title, vb, inner, particle in slices:
-        svg = f"""<svg width="{width}" height="60" viewBox="0 0 {width} 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    for fname, clip_d, title, vb, inner, particle in icon_slices:
+        svg = f"""<svg width="84" height="62" viewBox="0 0 84 62" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <pattern id="subtleDots" width="20" height="20" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="0.85" fill="#334155" opacity="0.45"/>
     </pattern>
     <linearGradient id="footerGlow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.06"/>
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.05"/>
       <stop offset="100%" stop-color="#c084fc" stop-opacity="0.08"/>
     </linearGradient>
     <clipPath id="sliceClip">
-      <path d="{clip_path_d}"/>
+      <path d="{clip_d}"/>
     </clipPath>
   </defs>
   <g clip-path="url(#sliceClip)">
-    <rect width="{width}" height="60" fill="#070b13"/>
-    <rect width="{width}" height="60" fill="url(#footerGlow)"/>
-    <rect width="{width}" height="60" fill="url(#subtleDots)"/>
+    <rect width="84" height="62" fill="#070b13"/>
+    <rect width="84" height="62" fill="url(#footerGlow)"/>
+    <rect width="84" height="62" fill="url(#subtleDots)"/>
     {particle}
     <g><title>{title}</title>
-      <svg x="{icon_x}" y="10" width="40" height="40" viewBox="{vb}">{inner}</svg>
+      <svg x="24" y="13" width="36" height="36" viewBox="{vb}">{inner}</svg>
     </g>
   </g>
 </svg>
@@ -526,7 +552,7 @@ def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     (ASSETS_DIR / "profile.svg").write_text(build_profile_svg(stats, skillicons), encoding="utf-8")
     build_footer_slices(skillicons, simpleicons)
-    print(f"Generated unified profile.svg and 3 seamless footer slices for {USERNAME}: {stats}")
+    print(f"Generated 20-icon profile.svg and 4-slice footer for {USERNAME}: {stats}")
 
 
 if __name__ == "__main__":

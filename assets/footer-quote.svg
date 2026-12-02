@@ -1,0 +1,27 @@
+<svg width="598" height="62" viewBox="0 0 598 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="subtleDots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="#334155" opacity="0.45"/>
+    </pattern>
+    <linearGradient id="footerGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.05"/>
+    </linearGradient>
+    <clipPath id="sliceClip">
+      <path d="M0,0 H598 V62 H16 A16,16 0 0 1 0,46 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#sliceClip)">
+    <rect width="598" height="62" fill="#070b13"/>
+    <rect width="598" height="62" fill="url(#footerGlow)"/>
+    <rect width="598" height="62" fill="url(#subtleDots)"/>
+    <circle cx="14" cy="31" r="2.2" fill="#38bdf8" opacity="0.8">
+      <animate attributeName="opacity" values="0.3;0.95;0.3" dur="3.5s" repeatCount="indefinite"/>
+    </circle>
+    <text x="26" y="34.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748b">
+      // <tspan fill="#94a3b8" font-style="italic">"First, solve the problem. Then, write the code."</tspan>
+    </text>
+    <text x="576" y="34.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.4">CONTACT</text>
+    <line x1="590" y1="18" x2="590" y2="44" stroke="#1e293b" stroke-width="1"/>
+  </g>
+</svg>
