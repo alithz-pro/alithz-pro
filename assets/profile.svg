@@ -1,0 +1,186 @@
+<svg width="850" height="430" viewBox="0 0 850 430" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="laptopBeam" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="heroGlow" cx="0.2" cy="0.2" r="0.8">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="artGlow" cx="0.5" cy="0.5" r="0.55">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="subtleDots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#334155" opacity="0.45"/>
+    </pattern>
+    <clipPath id="langBarClip">
+      <rect x="0" y="0" width="788" height="8" rx="4"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .pulse { animation: pulse 2.4s ease-in-out infinite; }
+    .cursor { animation: blink 1.1s step-end infinite; }
+  </style>
+
+  <!-- Outer Canvas -->
+  <rect width="850" height="430" rx="16" fill="#090d16"/>
+  <rect width="850" height="430" rx="16" fill="url(#subtleDots)"/>
+
+  <!-- CARD 1: HERO IDENTITY (Top-Left: 530x168) -->
+  <g transform="translate(12, 12)">
+    <rect width="530" height="168" rx="14" fill="#0e1422" stroke="#1e293b" stroke-width="1.2"/>
+    <rect width="530" height="168" rx="14" fill="url(#heroGlow)"/>
+    <path d="M 14 0.6 L 516 0.6" stroke="url(#accentLine)" stroke-width="2" stroke-linecap="round"/>
+
+    <g transform="translate(26, 26)">
+      <!-- Eyebrow Status Pill -->
+      <rect width="196" height="22" rx="11" fill="#131c2e" stroke="#233048" stroke-width="1"/>
+      <circle cx="13" cy="11" r="3.5" fill="#22c55e" class="pulse"/>
+      <text x="24" y="14.5" class="mono" font-size="10" fill="#94a3b8">SBU // COMPUTER SCIENCE</text>
+
+      <!-- Name -->
+      <text x="0" y="62" class="sans" font-size="32" font-weight="800" fill="#f8fafc" letter-spacing="-0.6">
+        Ali Taherzadeh
+      </text>
+
+      <!-- Role & University -->
+      <text x="0" y="88" class="sans" font-size="14" font-weight="500" fill="#cbd5e1">
+        Computer Science Student @ <tspan fill="#38bdf8" font-weight="600">Shahid Beheshti University</tspan>
+      </text>
+
+      <!-- Tagline -->
+      <text x="0" y="114" class="mono" font-size="11.5" fill="#64748b">
+        $ building systems, scalable backends &amp; cloud-native web apps<tspan fill="#38bdf8" class="cursor">_</tspan>
+      </text>
+    </g>
+  </g>
+
+  <!-- CARD 2: DEVELOPER AT LAPTOP ART (Top-Right: 284x168) -->
+  <g transform="translate(554, 12)">
+    <rect width="284" height="168" rx="14" fill="#0e1422" stroke="#1e293b" stroke-width="1.2"/>
+    <rect width="284" height="168" rx="14" fill="url(#artGlow)"/>
+
+    <!-- Floating Code Accents (Opacity animation only, zero layout shift!) -->
+    <text x="32" y="42" class="mono pulse" font-size="14" font-weight="700" fill="#38bdf8">{ }</text>
+    <text x="226" y="40" class="mono pulse" font-size="13" font-weight="700" fill="#818cf8">&lt;/&gt;</text>
+    <circle cx="52" cy="72" r="2.2" fill="#c084fc" class="pulse"/>
+    <circle cx="238" cy="78" r="2" fill="#38bdf8" class="pulse"/>
+
+    <!-- Desk & Developer Scene -->
+    <g transform="translate(52, 20)">
+      <polygon points="48,108 132,108 152,38 28,38" fill="url(#laptopBeam)"/>
+
+      <!-- Developer Silhouette -->
+      <g transform="translate(62, 16)">
+        <path d="M4,92 C4,66 17,55 30,55 C43,55 56,66 56,92 Z" fill="#162033" stroke="#2a3a57" stroke-width="1.2"/>
+        <circle cx="30" cy="31" r="16" fill="#0b1120" stroke="#475569" stroke-width="1.4"/>
+        <path d="M15,28 C15,17 23,13 31,14 C40,15 45,21 45,28 C38,23 22,23 15,28 Z" fill="#334155"/>
+        <path d="M13,31 C13,18 21,12 30,12 C39,12 47,18 47,31" stroke="#38bdf8" stroke-width="2.2" fill="none"/>
+        <rect x="10" y="27" width="5.5" height="11" rx="2.5" fill="#38bdf8"/>
+        <rect x="44.5" y="27" width="5.5" height="11" rx="2.5" fill="#38bdf8"/>
+      </g>
+
+      <!-- Glowing Laptop -->
+      <g transform="translate(46, 84)">
+        <rect x="6" y="0" width="80" height="44" rx="5" fill="#0b1120" stroke="#38bdf8" stroke-width="1.4"/>
+        <rect x="16" y="10" width="32" height="3.5" rx="1.75" fill="#38bdf8" opacity="0.9"/>
+        <rect x="16" y="18" width="48" height="3.5" rx="1.75" fill="#818cf8" opacity="0.85"/>
+        <rect x="16" y="26" width="38" height="3.5" rx="1.75" fill="#c084fc" opacity="0.8"/>
+        <circle cx="46" cy="36" r="2.2" fill="#38bdf8" class="pulse"/>
+        <path d="M0,44 L92,44 L98,49 L-6,49 Z" fill="#334155"/>
+      </g>
+
+      <!-- Coffee Mug -->
+      <g transform="translate(148, 112)">
+        <rect x="0" y="0" width="14" height="16" rx="2.5" fill="#162033" stroke="#475569" stroke-width="1.2"/>
+        <path d="M14,4 C18,4 18,12 14,12" stroke="#475569" stroke-width="1.3" fill="none"/>
+      </g>
+
+      <line x1="12" y1="133" x2="174" y2="133" stroke="#233048" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- CARD 3: TECH STACK (Middle-Left: 430x132) -->
+  <g transform="translate(12, 192)">
+    <rect width="430" height="132" rx="14" fill="#0e1422" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="20" y="25" class="mono" font-size="10.5" font-weight="700" fill="#64748b" letter-spacing="1.2">TECH STACK</text>
+    <g transform="translate(20, 38)">
+      <g transform="translate(0, 0)"><rect width="37" height="21" rx="6" fill="#131c2e" stroke="#233048" stroke-width="1"/><circle cx="9" cy="10.5" r="2.2" fill="#f472b6"/><text x="16" y="14" class="mono" font-size="10" fill="#cbd5e1">C++</text></g>
+      <g transform="translate(43, 0)"><rect width="36" height="21" rx="6" fill="#131c2e" stroke="#233048" stroke-width="1"/><circle cx="9" cy="10.5" r="2.2" fill="#a855f7"/><text x="16" y="14" class="mono" font-size="10" fill="#cbd5e1">C#</text></g>
+      <g transform="translate(85, 0)"><rect width="58" height="21" rx="6" fill="#131c2e" stroke="#233048" stroke-width="1"/><circle cx="9" cy="10.5" r="2.2" fill="#38bdf8"/><text x="16" y="14" class="mono" font-size="10" fill="#cbd5e1">Python</text></g>
+      <g transform="translate(149, 0)"><rect width="44" height="21" rx="6" fill="#131c2e" stroke="#233048" stroke-width="1"/><circle cx="9" cy="10.5" r="2.2" fill="#fb923c"/><text x="16" y="14" class="mono" font-size="10" fill="#cbd5e1">Java</text></g>
+      <g transform="translate(199, 0)"><rect width="65" height="21" rx="6" fill="#131c2e" stroke="#233048" stroke-width="1"/><circle cx="9" cy="10.5" r="2.2" fill="#facc15"/><text x="16" y="14" class="mono" font-size="10" fill="#cbd5e1">JS / TS</text></g>
+      <g transform="translate(0, 28)"><rect width="44" height="21" rx="6" fill="#131c2e" stroke="#233048" stroke-width="1"/><circle cx="9" cy="10.5" r="2.2" fill="#818cf8"/><text x="16" y="14" class="mono" font-size="10" fill="#cbd5e1">.NET</text></g>
+      <g transform="translate(50, 28)"><rect width="58" height="21" rx="6" fill="#131c2e" stroke="#233048" stroke-width="1"/><circle cx="9" cy="10.5" r="2.2" fill="#34d399"/><text x="16" y="14" class="mono" font-size="10" fill="#cbd5e1">Django</text></g>
+      <g transform="translate(114, 28)"><rect width="51" height="21" rx="6" fill="#131c2e" stroke="#233048" stroke-width="1"/><circle cx="9" cy="10.5" r="2.2" fill="#38bdf8"/><text x="16" y="14" class="mono" font-size="10" fill="#cbd5e1">React</text></g>
+      <g transform="translate(171, 28)"><rect width="86" height="21" rx="6" fill="#131c2e" stroke="#233048" stroke-width="1"/><circle cx="9" cy="10.5" r="2.2" fill="#60a5fa"/><text x="16" y="14" class="mono" font-size="10" fill="#cbd5e1">PostgreSQL</text></g>
+      <g transform="translate(263, 28)"><rect width="86" height="21" rx="6" fill="#131c2e" stroke="#233048" stroke-width="1"/><circle cx="9" cy="10.5" r="2.2" fill="#f87171"/><text x="16" y="14" class="mono" font-size="10" fill="#cbd5e1">SQL Server</text></g>
+      <g transform="translate(0, 56)"><rect width="58" height="21" rx="6" fill="#131c2e" stroke="#233048" stroke-width="1"/><circle cx="9" cy="10.5" r="2.2" fill="#38bdf8"/><text x="16" y="14" class="mono" font-size="10" fill="#cbd5e1">Docker</text></g>
+      <g transform="translate(64, 56)"><rect width="51" height="21" rx="6" fill="#131c2e" stroke="#233048" stroke-width="1"/><circle cx="9" cy="10.5" r="2.2" fill="#a78bfa"/><text x="16" y="14" class="mono" font-size="10" fill="#cbd5e1">CI/CD</text></g>
+      <g transform="translate(121, 56)"><rect width="51" height="21" rx="6" fill="#131c2e" stroke="#233048" stroke-width="1"/><circle cx="9" cy="10.5" r="2.2" fill="#fbbf24"/><text x="16" y="14" class="mono" font-size="10" fill="#cbd5e1">Linux</text></g>
+      <g transform="translate(178, 56)"><rect width="37" height="21" rx="6" fill="#131c2e" stroke="#233048" stroke-width="1"/><circle cx="9" cy="10.5" r="2.2" fill="#fb923c"/><text x="16" y="14" class="mono" font-size="10" fill="#cbd5e1">CDN</text></g>
+    </g>
+  </g>
+
+  <!-- CARD 4: GITHUB METRICS (Middle-Right: 384x132) -->
+  <g transform="translate(454, 192)">
+    <rect width="384" height="132" rx="14" fill="#0e1422" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="20" y="25" class="mono" font-size="10.5" font-weight="700" fill="#64748b" letter-spacing="1.2">GITHUB METRICS</text>
+
+    <g transform="translate(20, 48)">
+      <!-- KPI 1 -->
+      <text x="0" y="26" class="sans" font-size="26" font-weight="800" fill="#f8fafc">139</text>
+      <text x="0" y="45" class="sans" font-size="11" fill="#38bdf8">Contributions</text>
+      <line x1="88" y1="4" x2="88" y2="52" stroke="#1e293b" stroke-width="1"/>
+
+      <!-- KPI 2 -->
+      <text x="104" y="26" class="sans" font-size="26" font-weight="800" fill="#f8fafc">2d</text>
+      <text x="104" y="45" class="sans" font-size="11" fill="#818cf8">Current Streak</text>
+      <line x1="194" y1="4" x2="194" y2="52" stroke="#1e293b" stroke-width="1"/>
+
+      <!-- KPI 3 -->
+      <text x="210" y="26" class="sans" font-size="26" font-weight="800" fill="#f8fafc">5d</text>
+      <text x="210" y="45" class="sans" font-size="11" fill="#c084fc">Best Streak</text>
+      <line x1="286" y1="4" x2="286" y2="52" stroke="#1e293b" stroke-width="1"/>
+
+      <!-- KPI 4 -->
+      <text x="302" y="26" class="sans" font-size="26" font-weight="800" fill="#f8fafc">12</text>
+      <text x="302" y="45" class="sans" font-size="11" fill="#34d399">Public Repos</text>
+    </g>
+  </g>
+
+  <!-- CARD 5: TOP LANGUAGES (Bottom-Full: 826x82) -->
+  <g transform="translate(12, 336)">
+    <rect width="826" height="82" rx="14" fill="#0e1422" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="20" y="24" class="mono" font-size="10.5" font-weight="700" fill="#64748b" letter-spacing="1.2">TOP LANGUAGES</text>
+    <text x="806" y="24" text-anchor="end" class="mono" font-size="10.5" fill="#475569">@alithz-pro</text>
+
+    <g transform="translate(20, 36)" clip-path="url(#langBarClip)">
+      <rect x="0.0" y="0" width="252.2" height="8" fill="#a855f7"/>
+        <rect x="252.2" y="0" width="204.9" height="8" fill="#38bdf8"/>
+        <rect x="457.0" y="0" width="141.8" height="8" fill="#f472b6"/>
+        <rect x="598.9" y="0" width="110.3" height="8" fill="#60a5fa"/>
+        <rect x="709.2" y="0" width="78.8" height="8" fill="#facc15"/>
+    </g>
+
+    <g transform="translate(20, 56)">
+      <g transform="translate(0, 0)"><circle cx="4" cy="5" r="3.5" fill="#a855f7"/><text x="13" y="8.5" class="sans" font-size="11.5" font-weight="500" fill="#cbd5e1">C# <tspan class="mono" font-size="10.5" fill="#64748b">32.0%</tspan></text></g>
+        <g transform="translate(82, 0)"><circle cx="4" cy="5" r="3.5" fill="#38bdf8"/><text x="13" y="8.5" class="sans" font-size="11.5" font-weight="500" fill="#cbd5e1">Python <tspan class="mono" font-size="10.5" fill="#64748b">26.0%</tspan></text></g>
+        <g transform="translate(192, 0)"><circle cx="4" cy="5" r="3.5" fill="#f472b6"/><text x="13" y="8.5" class="sans" font-size="11.5" font-weight="500" fill="#cbd5e1">C++ <tspan class="mono" font-size="10.5" fill="#64748b">18.0%</tspan></text></g>
+        <g transform="translate(281, 0)"><circle cx="4" cy="5" r="3.5" fill="#60a5fa"/><text x="13" y="8.5" class="sans" font-size="11.5" font-weight="500" fill="#cbd5e1">TypeScript <tspan class="mono" font-size="10.5" fill="#64748b">14.0%</tspan></text></g>
+        <g transform="translate(419, 0)"><circle cx="4" cy="5" r="3.5" fill="#facc15"/><text x="13" y="8.5" class="sans" font-size="11.5" font-weight="500" fill="#cbd5e1">JavaScript <tspan class="mono" font-size="10.5" fill="#64748b">10.0%</tspan></text></g>
+    </g>
+  </g>
+</svg>
