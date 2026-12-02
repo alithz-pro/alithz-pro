@@ -594,8 +594,8 @@ def build_footer_slices(skillicons: dict[str, Any], simpleicons: dict[str, Any])
     <circle cx="14" cy="31" r="2.2" fill="#38bdf8" opacity="0.8">
       <animate attributeName="opacity" values="0.3;0.95;0.3" dur="3.5s" repeatCount="indefinite"/>
     </circle>
-    <text x="26" y="34.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748b">
-      // <tspan fill="#94a3b8" font-style="italic">"First, solve the problem. Then, write the code."</tspan>
+    <text x="24" y="34.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748b">
+      // <tspan fill="#94a3b8" font-style="italic">"Comprehensiveness is the enemy of comprehensibility."</tspan> <tspan fill="#64748b">— M. Fowler</tspan>
     </text>
     <text x="576" y="34.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.4">CONTACT</text>
     <line x1="590" y1="18" x2="590" y2="44" stroke="#1e293b" stroke-width="1"/>
