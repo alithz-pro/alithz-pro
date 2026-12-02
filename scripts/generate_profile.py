@@ -1,4 +1,4 @@
-"""Generate unified Hero/Metrics/Languages SVG + 3 icon-only social SVGs."""
+"""Generate unified animated Bento profile.svg + seamless dotted-bg footer slices."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ USERNAME = os.environ.get("GITHUB_REPOSITORY_OWNER", "alithz-pro")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 ROOT_DIR = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT_DIR / "assets"
+SKILLICONS_CACHE = Path(__file__).resolve().parent / "skillicons_cache.json"
 ICONS_CACHE = Path(__file__).resolve().parent / "icons_cache.json"
 
 GRAPHQL_QUERY = """
@@ -48,21 +49,14 @@ query($login: String!) {
 }
 """
 
-LINKEDIN_PATH = (
-    "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 "
-    "2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 "
-    "4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 "
-    "2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542"
-    "C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 "
-    "22.222 0h.003z"
-)
+TECH_KEYS = [
+    "cpp", "cs", "py", "java", "js", "ts", "dotnet", "django", "react",
+    "postgres", "docker", "githubactions", "linux", "cloudflare", "pytorch", "tensorflow", "opencv", "sklearn",
+]
 
 
-def load_icons() -> dict[str, dict[str, str]]:
-    """Load cached official Simple Icons SVG paths."""
-    if ICONS_CACHE.exists():
-        return json.loads(ICONS_CACHE.read_text(encoding="utf-8"))
-    return {}
+def load_json(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
 def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
@@ -180,11 +174,34 @@ def render_languages(languages: list[dict[str, Any]]) -> tuple[str, str]:
     return "\n        ".join(bars), "\n        ".join(legends)
 
 
-def build_profile_svg(stats: dict[str, Any]) -> str:
-    """Assemble the 850x300 Hero + Metrics + Languages SVG with rich motion."""
-    lang_bars, lang_legends = render_languages(stats["languages"])
+def render_skill_grid(skillicons: dict[str, Any]) -> str:
+    """Embed 18 authentic multi-color skill-icons in a label-free 9x2 grid."""
+    nodes: list[str] = []
+    for idx, key in enumerate(TECH_KEYS):
+        info = skillicons.get(key)
+        if not info:
+            continue
+        col = idx % 9
+        row = idx // 9
+        x = 18 + col * 88
+        y = row * 46
+        vb = info["viewBox"]
+        label = info["label"]
+        inner = info["inner"]
+        nodes.append(
+            f'<g><title>{label}</title>'
+            f'<svg x="{x}" y="{y}" width="38" height="38" viewBox="{vb}">{inner}</svg>'
+            f"</g>"
+        )
+    return "\n        ".join(nodes)
 
-    return f"""<svg width="850" height="300" viewBox="0 0 850 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+def build_profile_svg(stats: dict[str, Any], skillicons: dict[str, Any]) -> str:
+    """Assemble the 850x436 unified Bento SVG (top rounded, bottom flush with footer)."""
+    lang_bars, lang_legends = render_languages(stats["languages"])
+    skill_grid = render_skill_grid(skillicons)
+
+    return f"""<svg width="850" height="436" viewBox="0 0 850 436" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#38bdf8"/>
@@ -224,7 +241,7 @@ def build_profile_svg(stats: dict[str, Any]) -> str:
       <rect x="0" y="0" width="364" height="8" rx="4"/>
     </clipPath>
     <clipPath id="canvasClip">
-      <rect width="850" height="300" rx="16"/>
+      <path d="M16,0 H834 A16,16 0 0 1 850,16 V436 H0 V16 A16,16 0 0 1 16,0 Z"/>
     </clipPath>
   </defs>
 
@@ -238,25 +255,25 @@ def build_profile_svg(stats: dict[str, Any]) -> str:
   </style>
 
   <g clip-path="url(#canvasClip)">
-    <rect width="850" height="300" fill="#070b13"/>
-    <rect width="850" height="300" fill="url(#ambientSweep)"/>
-    <rect width="850" height="300" fill="url(#subtleDots)"/>
+    <rect width="850" height="436" fill="#070b13"/>
+    <rect width="850" height="436" fill="url(#ambientSweep)"/>
+    <rect width="850" height="436" fill="url(#subtleDots)"/>
 
     <!-- Drifting Ambient Orbs -->
-    <circle cx="150" cy="70" r="190" fill="url(#orbCyan)">
-      <animate attributeName="cx" values="120;220;120" dur="12s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="60;110;60" dur="9s" repeatCount="indefinite"/>
+    <circle cx="150" cy="80" r="210" fill="url(#orbCyan)">
+      <animate attributeName="cx" values="120;230;120" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="70;130;70" dur="9s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="700" cy="240" r="200" fill="url(#orbViolet)">
-      <animate attributeName="cx" values="720;620;720" dur="14s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="250;190;250" dur="10s" repeatCount="indefinite"/>
+    <circle cx="700" cy="340" r="220" fill="url(#orbViolet)">
+      <animate attributeName="cx" values="720;610;720" dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="350;270;350" dur="10s" repeatCount="indefinite"/>
     </circle>
 
-    <!-- Animated Particle Field -->
+    <!-- Floating Ambient Particles -->
     <g opacity="0.75">
       <line x1="70" y1="28" x2="175" y2="52" stroke="#38bdf8" stroke-width="0.7" stroke-opacity="0.22"/>
       <line x1="470" y1="22" x2="555" y2="58" stroke="#818cf8" stroke-width="0.7" stroke-opacity="0.22"/>
-      <line x1="765" y1="165" x2="825" y2="235" stroke="#c084fc" stroke-width="0.7" stroke-opacity="0.22"/>
+      <line x1="765" y1="225" x2="825" y2="295" stroke="#c084fc" stroke-width="0.7" stroke-opacity="0.22"/>
       <circle cx="70" cy="28" r="1.8" fill="#38bdf8">
         <animate attributeName="cy" values="28;18;28" dur="4.5s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0.2;0.9;0.2" dur="4.5s" repeatCount="indefinite"/>
@@ -269,12 +286,12 @@ def build_profile_svg(stats: dict[str, Any]) -> str:
         <animate attributeName="cx" values="470;486;470" dur="6s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0.3;0.95;0.3" dur="3.8s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="825" cy="235" r="1.8" fill="#38bdf8">
-        <animate attributeName="cy" values="235;220;235" dur="4.8s" repeatCount="indefinite"/>
+      <circle cx="825" cy="295" r="1.8" fill="#38bdf8">
+        <animate attributeName="cy" values="295;280;295" dur="4.8s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0.25;0.9;0.25" dur="4.8s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="40" cy="272" r="1.5" fill="#818cf8">
-        <animate attributeName="cy" values="272;258;272" dur="5.4s" repeatCount="indefinite"/>
+      <circle cx="42" cy="415" r="1.5" fill="#818cf8">
+        <animate attributeName="cy" values="415;402;415" dur="5.4s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0.2;0.85;0.2" dur="5.4s" repeatCount="indefinite"/>
       </circle>
     </g>
@@ -362,7 +379,7 @@ def build_profile_svg(stats: dict[str, Any]) -> str:
       </g>
     </g>
 
-    <!-- CARD 3: GITHUB METRICS WITH ICONS (Bottom-Left: 410x118) -->
+    <!-- CARD 3: GITHUB METRICS WITH ICONS (Middle-Left: 410x118) -->
     <g transform="translate(12, 170)">
       <rect width="410" height="118" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
       <text x="20" y="23" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.2">GITHUB METRICS</text>
@@ -397,7 +414,7 @@ def build_profile_svg(stats: dict[str, Any]) -> str:
       </g>
     </g>
 
-    <!-- CARD 4: TOP LANGUAGES WITH SHIMMER BAR (Bottom-Right: 404x118) -->
+    <!-- CARD 4: TOP LANGUAGES WITH SHIMMER BAR (Middle-Right: 404x118) -->
     <g transform="translate(434, 170)">
       <rect width="404" height="118" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
       <text x="20" y="23" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.2">TOP LANGUAGES</text>
@@ -414,33 +431,102 @@ def build_profile_svg(stats: dict[str, Any]) -> str:
         {lang_legends}
       </g>
     </g>
+
+    <!-- CARD 5: TECH STACK & AI DOMAINS — LABEL-FREE AUTHENTIC SKILL-ICONS (Bottom: 826x130) -->
+    <g transform="translate(12, 300)">
+      <rect width="826" height="130" rx="14" fill="#0d1320" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
+      <text x="20" y="23" class="mono" font-size="10" font-weight="700" fill="#64748b" letter-spacing="1.2">TECH STACK &amp; AI DOMAINS</text>
+      <text x="806" y="23" text-anchor="end" class="mono" font-size="9.5" fill="#475569">SQL Server · NLP &amp; LLMs · Data Science · Signal Processing</text>
+
+      <g transform="translate(18, 36)">
+        {skill_grid}
+      </g>
+    </g>
   </g>
 </svg>
 """
 
 
-def build_icon_only_button(filename: str, path_d: str, color: str) -> None:
-    """Write a clean 44x44 icon-only dark-glass button with official undistorted logo."""
-    svg = f"""<svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0.75" y="0.75" width="42.5" height="42.5" rx="12" fill="#0d1320" stroke="#1e293b" stroke-width="1.2"/>
-  <g transform="translate(11, 11) scale(0.9167)">
-    <path d="{path_d}" fill="{color}"/>
+def build_footer_slices(skillicons: dict[str, Any], simpleicons: dict[str, Any]) -> None:
+    """Generate 3 seamless footer slices sharing the exact dotted-gradient background."""
+    telegram_d = simpleicons.get("telegram", {}).get("d", "")
+    telegram_icon = (
+        '<rect width="256" height="256" rx="60" fill="#242938"/>'
+        f'<g transform="translate(48, 48) scale(6.667)"><path d="{telegram_d}" fill="#26A5E4"/></g>'
+    )
+    li = skillicons["linkedin"]
+    gm = skillicons["gmail"]
+
+    slices = [
+        (
+            "footer-linkedin.svg",
+            284,
+            "M0,0 H284 V60 H16 A16,16 0 0 1 0,44 Z",
+            224,
+            "LinkedIn (in/alithz-pro)",
+            li["viewBox"],
+            li["inner"],
+            '<circle cx="70" cy="30" r="1.5" fill="#38bdf8"><animate attributeName="opacity" values="0.2;0.85;0.2" dur="4.5s" repeatCount="indefinite"/></circle>',
+        ),
+        (
+            "footer-telegram.svg",
+            282,
+            "M0,0 H282 V60 H0 Z",
+            121,
+            "Telegram (t.me/alithz-pro)",
+            "0 0 256 256",
+            telegram_icon,
+            "",
+        ),
+        (
+            "footer-email.svg",
+            284,
+            "M0,0 H284 V44 A16,16 0 0 1 268,60 H0 Z",
+            20,
+            "Email (alithz.pro@gmail.com)",
+            gm["viewBox"],
+            gm["inner"],
+            '<circle cx="220" cy="32" r="1.5" fill="#c084fc"><animate attributeName="opacity" values="0.25;0.9;0.25" dur="5s" repeatCount="indefinite"/></circle>',
+        ),
+    ]
+
+    for fname, width, clip_path_d, icon_x, title, vb, inner, particle in slices:
+        svg = f"""<svg width="{width}" height="60" viewBox="0 0 {width} 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="subtleDots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="#334155" opacity="0.45"/>
+    </pattern>
+    <linearGradient id="footerGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.08"/>
+    </linearGradient>
+    <clipPath id="sliceClip">
+      <path d="{clip_path_d}"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#sliceClip)">
+    <rect width="{width}" height="60" fill="#070b13"/>
+    <rect width="{width}" height="60" fill="url(#footerGlow)"/>
+    <rect width="{width}" height="60" fill="url(#subtleDots)"/>
+    {particle}
+    <g><title>{title}</title>
+      <svg x="{icon_x}" y="10" width="40" height="40" viewBox="{vb}">{inner}</svg>
+    </g>
   </g>
 </svg>
 """
-    (ASSETS_DIR / filename).write_text(svg, encoding="utf-8")
+        (ASSETS_DIR / fname).write_text(svg, encoding="utf-8")
 
 
 def main() -> None:
-    icons = load_icons()
+    skillicons = load_json(SKILLICONS_CACHE)
+    simpleicons = load_json(ICONS_CACHE)
     stats = fetch_github_stats(USERNAME, TOKEN)
-    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-    (ASSETS_DIR / "profile.svg").write_text(build_profile_svg(stats), encoding="utf-8")
 
-    build_icon_only_button("btn-linkedin.svg", LINKEDIN_PATH, "#0A66C2")
-    build_icon_only_button("btn-telegram.svg", icons.get("telegram", {}).get("d", ""), "#26A5E4")
-    build_icon_only_button("btn-email.svg", icons.get("gmail", {}).get("d", ""), "#EA4335")
-    print(f"Generated profile.svg and 3 icon-only contact buttons for {USERNAME}: {stats}")
+    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    (ASSETS_DIR / "profile.svg").write_text(build_profile_svg(stats, skillicons), encoding="utf-8")
+    build_footer_slices(skillicons, simpleicons)
+    print(f"Generated unified profile.svg and 3 seamless footer slices for {USERNAME}: {stats}")
 
 
 if __name__ == "__main__":
