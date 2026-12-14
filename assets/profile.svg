@@ -161,13 +161,13 @@
       <rect width="26" height="26" rx="7" fill="#111c2d" stroke="#1e3a5f" stroke-width="1"/>
       <circle cx="13" cy="13" r="3" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
       <path d="M6 13h4M16 13h4" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
-      <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">325</text>
+      <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">731</text>
       <text x="36" y="25" class="mono" font-size="9.5" fill="#38bdf8">Contributions</text>
 
       <g transform="translate(195, 0)">
         <rect width="26" height="26" rx="7" fill="#161830" stroke="#312e81" stroke-width="1"/>
         <path d="M13.5 6.5c0 3-3 4.2-3 7.2a3.5 3.5 0 0 0 7 0c0-2.4-1.5-4.2-4-7.2z" stroke="#818cf8" stroke-width="1.4" fill="none"/>
-        <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">5d</text>
+        <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">6d</text>
         <text x="36" y="25" class="mono" font-size="9.5" fill="#818cf8">Current Streak</text>
       </g>
     </g>
@@ -175,7 +175,7 @@
     <g transform="translate(20, 76)">
       <rect width="26" height="26" rx="7" fill="#1e1530" stroke="#4c1d95" stroke-width="1"/>
       <path d="M9 8h8v3.5a4 4 0 0 1-8 0V8zm4 7.5v3m-3 0h6" stroke="#c084fc" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-      <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">5d</text>
+      <text x="36" y="12" class="sans" font-size="17" font-weight="700" fill="#f8fafc">6d</text>
       <text x="36" y="25" class="mono" font-size="9.5" fill="#c084fc">Best Streak</text>
 
       <g transform="translate(195, 0)">
